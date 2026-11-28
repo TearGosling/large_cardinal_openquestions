@@ -111,13 +111,31 @@ Key symbols (semantic predicates on any `{M : Type u} [ContinuumHypothesis.setLa
 
 ---
 
-## 5. Frozen Mathematical Conventions for Camp 3+ (`ZF(j)` Choiceless Work)
+## 5. Critical Sequences, Choiceless Strong Inaccessibility, and Normal Measures (`KunenZF_critical`)
 
-Before formalizing new Camp 3 definitions, we fix the exact definitions we will use inside `M ⊨ reinhardtTheory` (`[Nonempty M]`):
+- **File:** `lean/Definitions/Def_KunenZF_critical.lean` (123 lines)
+- **Prove2Me ID:** `KunenZF_critical` (`b075f362-9098-4f9f-8a36-ebe58aeeaad8`, `PUBLISHED`, authored and published by us)
+- **Namespace:** `KunenZF`
 
-- **Critical point $\mathrm{crit}(j)$:** the unique ordinal $\kappa \in M$ such that $j(\kappa) \ne \kappa$ and $\forall \beta \in \kappa,\ j(\beta) = \beta$ (existence and uniqueness follow from Base Camp 0 + Foundation).
-- **Critical sequence $\langle \kappa_n(j) \mid n \in \omega^M \rangle$:** defined inside `M` via $\omega$-recursion using `ZFj` (`IsCollectionJ`/`IsSeparationJ`) by $\kappa_0 = \mathrm{crit}(j)$ and $\kappa_{n+1} = j(\kappa_n)$.
-- **Critical supremum $\lambda = \kappa_\omega(j)$:** $\bigcup_{n \in \omega^M} \kappa_n(j)$, the least fixed point of $j$ strictly above $\mathrm{crit}(j)$.
+Key symbols on any `[ContinuumHypothesis.setLang.Structure M]`:
+- Cumulative hierarchy: `IsPowZ p x` ($p = \mathcal{P}(x)$), `IsVSeqZ s α` ($s = \langle V_\gamma \mid \gamma \le \alpha \rangle$), `IsVAtZ v α` ($v = V_\alpha$).
+- Regularity: `IsRegularCardZ κ`: `IsCardZ κ`, `∃ w, IsOmegaZ w ∧ SubZ w κ`, and `∀ α, MemZ α κ → HasCfGtZ κ α`.
+- Choiceless strong inaccessibility: `IsInaccessibleZ κ`: `IsOrdZ κ`, `∃ w, IsOmegaZ w ∧ MemZ w κ`, and for every `α ∈ κ`, `v = V_α`, and function `f : v → κ`, there exists `γ ∈ κ` bounding `ran(f)`. Matches Goldberg–Schlutzenberg (`arXiv:2006.01103`, p. 2 and footnotes 4–5) and Schlutzenberg (`arXiv:2002.01215`, Section 1.1, p. 3) exactly. Under AC this coincides with standard strong inaccessibility, and in pure `ZF` it is the right strong closure condition without assuming `V_α` is well-orderable.
+- Normal measures and measurability: `IsNormalMeasureZ U κ` (nonprincipal `κ`-complete normal ultrafilter on an uncountable ordinal `κ`, with all ten clauses including `κ`-completeness and diagonal-intersection closure stated directly in terms of `IsFunZ` and `PairInZ`) and `IsMeasurableZ κ := ∃ U, IsNormalMeasureZ U κ`.
+
+Key symbols on any `[setLangJ.Structure M]`:
+- `jApp (a : M) : M`: semantic application `Structure.funMap JFun.j ![a]`.
+- `IsCritPointJ κ`: `IsOrdZ κ ∧ jApp κ ≠ κ ∧ ∀ β, MemZ β κ → jApp β = β`.
+- `IsCritSeqJ w seq κ₀ lam`: `IsOmegaZ w`, `IsCritPointJ κ₀`, `IsFunZ seq w lam`, `seq(∅) = κ₀`, `seq(n + 1) = jApp (seq n)`, and `lam = ⋃_{n ∈ ω} seq(n)`.
+
+**Faithfulness check:** Every predicate is first-order expressible over `∈` (for the `LargeCardinalsZF` section) or over `{∈, j}` (for `CriticalSeqJ`), requires zero Choice, and aligns verbatim with the primary choiceless large cardinal literature.
+
+---
+
+## 6. Frozen Mathematical Conventions for Camp 3b+ (`ZF(j)` Choiceless Work)
+
+Before formalizing further Camp 3 definitions, we fix the remaining conventions we will use inside `M ⊨ reinhardtTheory` (`[Nonempty M]`):
+
 - **Even and odd ordinals:** an ordinal $\alpha$ is even if $\alpha = \eta + 2n$ for $\eta = 0$ or $\eta$ a limit ordinal and $n \in \omega$, and odd otherwise (Goldberg–Schlutzenberg `2006.01103`).
 - **Lindenbaum number $\theta_\alpha$:** $\sup\{\eta + 1 \mid \exists \gamma < \alpha,\ V_\gamma \twoheadrightarrow \eta\}$ (Goldberg `2201.11557`).
 - **Hartogs number $\aleph(X)$:** least ordinal not injecting into $X$ (matches `IsHartogsZ`).
@@ -125,16 +143,16 @@ Before formalizing new Camp 3 definitions, we fix the exact definitions we will 
 
 ---
 
-## 6. Audited External Prove2Me Definitions (Do Not Adopt Verbatim)
+## 7. Audited External Prove2Me Definitions (Do Not Adopt Verbatim)
 
 We audited two external Prove2Me definition families and rejected adopting them as written because of documented mathematical bugs (full proofs in `DEAD_ENDS.md`):
 
 - **`OmegaLogic_Provability.UniversallyBaire` (`cb6b7da1-f7ed-40b9-a91b-b9531275f9b1`):** Uses `∀ (K : Type u) [CompactSpace K] [T2Space K] (f : K → ℕ → ℕ), Continuous f → BaireMeasurableSet (f ⁻¹' A)`. Because Baire space $\omega^\omega$ is nowhere compact, every set $A \subseteq \omega^\omega$ with countable compact intersections satisfies this predicate, refuting both `OmegaLogic.omega_soundness` and `OmegaLogic.omega_conjecture` under $\mathrm{ZFC} + \text{ProperClassWoodin} + \mathrm{CH}$. Any future $\Omega$-logic formalization must fix the codomain to Cantor space `ℕ → Bool` (or `ℝ`), or drop `[CompactSpace K] [T2Space K]`.
-- **`Bagaria.Universe` (`1e0fe656-d6c1-40bb-b8b8-ceb998307ce4`):** Leaves `rank` unconstrained on non-ordinals and omits Choice from `SatisfiesZF`, making `Bagaria.kunen_no_segment_embedding` false as formalized.
+- **`Bagaria.Universe` (`1e0fe656-d6c1-40bb-b8b8-ceb998307ce4`):** Leaves `rank` unconstrained on non-ordinals, omits Choice from `SatisfiesZF`, and admits trivial vacuous witnesses for `berkeley 0` and `clubBerkeley 1`.
 
 ---
 
-## 7. Variable-Band & Anti-Drift Protocol
+## 8. Variable-Band & Anti-Drift Protocol
 
 To prevent subtle variable-capture bugs in `SFormula` / `SFormulaJ` proofs and semantic drift across sessions:
 1. Keep user/parameter variable indices in `0..499`, library reserved bound variables in `1000..1099`, and helper formula bound variables in `2000+` (enforced via `SafeVar n := n < 500 ∨ 1000 ≤ n`).

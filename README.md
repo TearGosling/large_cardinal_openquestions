@@ -9,7 +9,7 @@ The primary long-term target is the Kunen inconsistency in $\mathrm{ZF}$ without
 This repository maintains five living notebook documents alongside a zero-`sorry` Lean 4 mirror of every verified definition and proof:
 
 - [BIBLIOGRAPHY.md](BIBLIOGRAPHY.md): annotated bibliography of primary papers, textbooks, Prove2Me theorems, and notes, detailing what each source establishes and how we use it.
-- [DEFINITIONS.md](DEFINITIONS.md): canonical Lean 4 definitions (`setLang`, `ZF`, `ZFC`, `setLangJ`, `ZFj`, `reinhardtTheory`, `IsGodelCofinalEmb`, `KunenZF_stationary`, and audited `OmegaLogic` definitions) with exact Prove2Me IDs and English-to-Lean faithfulness checks.
+- [DEFINITIONS.md](DEFINITIONS.md): canonical Lean 4 definitions (`setLang`, `ZF`, `ZFC`, `setLangJ`, `ZFj`, `reinhardtTheory`, `IsGodelCofinalEmb`, `KunenZF_stationary`, `KunenZF_critical`, and audited external definitions) with exact Prove2Me IDs and English-to-Lean faithfulness checks.
 - [STATE.md](STATE.md): current status across our open problems and a complete registry of every machine-checked Lean 4 theorem (file paths, Prove2Me IDs, accepted submission IDs, axioms, and line counts).
 - [METHODS.md](METHODS.md): verified proof architectures from our existing Lean formalizations, together with structured strategies for attacking Kunen's inconsistency in $\mathrm{ZF}$.
 - [DEAD_ENDS.md](DEAD_ENDS.md): documented conceptual walls, failed proof attempts, Prove2Me formalization bugs, and Lean/Mathlib engineering pitfalls, with root causes and fixes.

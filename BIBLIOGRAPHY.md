@@ -36,10 +36,11 @@ Annotated bibliography of primary research papers, textbooks, preprints, and Pro
 - **What it offers:** Proves in $\mathrm{ZF}$ alone (no Choice) that no pure $\{\in\}$-formula $\delta(x, y, \vec{p})$ defines the graph of a nontrivial elementary embedding $j : V \to V$ from any set parameters $\vec{p}$.
 - **How we use it:** Completed as Camp 1 (`KunenZF.suzuki_no_definable_reinhardt_nonempty`, `lean/Solutions/Sol_KunenZF_suzuki_no_definable_reinhardt_nonempty.lean`). Rules out definable-class Reinhardt embeddings and sharpens the open problem to non-definable amenable classes $j$ in $\mathrm{ZF}(j)$.
 
-### Kanamori (2003/2009) & Jech (2003)
-- **Citation:** A. Kanamori, *The Higher Infinite: Large Cardinals in Set Theory from Their Beginnings* (2nd ed., Springer, 2003/2009), Chapter 23; T. Jech, *Set Theory* (3rd Millennium ed., Springer, 2003), Chapters 8, 17, 23.
-- **What it offers:** Standard textbook presentations of Kunen's inconsistency, Woodin's stationary-splitting proof via Ulam matrices on $\lambda^+$ (Kanamori §23), Harada's proof, $I_0$–$I_3$, and the Singular Cardinals Hypothesis.
-- **How we use it:** Woodin's stationary-splitting proof in Kanamori §23 is the blueprint we formalized for Camp 2 (`KunenZF.ulam_stationary_split_succ` and `LefebvreVariations.kunen_inconsistency_zfc_nonempty`).
+### Kanamori (2009) & Jech (2003)
+- **Citation:** A. Kanamori, *The Higher Infinite: Large Cardinals in Set Theory from Their Beginnings* (2nd ed., Springer, 2009), Section 5 (pp. 44–56) and Section 23 (pp. 311–324); T. Jech, *Set Theory* (3rd Millennium ed., Springer, 2003), Chapters 8, 17, 23.
+- **Local archive:** `/hdd/prove2me/research_papers/Kanamori A. The higher infinite.. Large cardinals in set theory from their beginnings (2ed., Springer, 2009)(ISBN 3540888667)(O)(561s)_MAa_.pdf`
+- **What it offers:** Standard textbook presentations of elementary embeddings and critical points (Proposition 5.1, pp. 45–46), Keisler's construction of a $\kappa$-complete normal ultrafilter from $j : V \prec M$ (Theorem 5.6, pp. 49–50, and normality discussion, pp. 52–54), pointwise fixation of $V_\kappa$ (Proposition 5.7(a), p. 50), and Kunen's inconsistency theorem (Theorem 23.12, pp. 319–322, covering Kunen's $\omega$-Jónsson proof via Theorem 23.13, Woodin's stationary-splitting proof, Harada's proof, and Corollary 23.14 on $V_{\delta+2}$).
+- **How we use it:** Woodin's stationary-splitting proof in Section 23 (p. 320) is the blueprint for Camp 2 (`KunenZF.ulam_stationary_split_succ` and `LefebvreVariations.kunen_inconsistency_zfc_nonempty`), and Section 5 (Proposition 5.1, Theorem 5.6, Proposition 5.7(a), pp. 52–54) plus Section 23 (pp. 319–320) anchor Camp 3a (`KunenZF_critical` and `KunenZF.reinhardt_critical_seq_measurable`).
 
 ---
 
@@ -179,6 +180,7 @@ Annotated bibliography of primary research papers, textbooks, preprints, and Pro
   - `KunenZF_theory` (`129130b5-f5fa-44b8-ac66-50836ece718f`)
   - `KunenZF_godel` (`81b88528-726c-56cf-bfc0-7edb85b5624e`, authored by us)
   - `KunenZF_stationary` (`af5aaad3-6ae2-4083-846e-719668343d0f`, authored by us)
+  - `KunenZF_critical` (`b075f362-9098-4f9f-8a36-ebe58aeeaad8`, authored by us)
 - **Audited External Entries (Flagged in `DEAD_ENDS.md`):**
   - `KunenZF.kunen_inconsistency_zf` (`1deb2a22-5489-4f56-ac2d-a981c1ae996f`, marked `Disproved` via `PEmpty` bug)
   - `Bagaria.kunen_no_segment_embedding` (`1e0fe656-d6c1-40bb-b8b8-ceb998307ce4`, unconstrained `rank` + missing AC)

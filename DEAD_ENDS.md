@@ -56,9 +56,9 @@ Always audit every target theorem and all of its imported definitions BEFORE inv
 - **Root cause:** `SFormula.close` and `SFormulaJ.closeJ` wrap every formula in `Formula.iAlls (Fin (varBound φ + 1))`. Because `varBound φ + 1 ≥ 1`, even existential axioms like `closeJ nontrivFormula` and `close infinity` have an outer universal quantifier over `Fin (N + 1) → M`, which holds vacuously when `M = PEmpty`! Thus `PEmpty` models `reinhardtTheory` and `zfcReinhardtTheory`.
 - **Fix:** Always require `[Nonempty M]` in every semantic non-existence theorem (this is why all our proved theorems carry `_nonempty`). Note that `KunenZF.kunen_inconsistency_zf` showing `Disproved` on the website is purely a `PEmpty` artifact, while the real open problem requires `[Nonempty M]`.
 
-### F2. `Bagaria.kunen_no_segment_embedding` (`1e0fe656-d6c1-40bb-b8b8-ceb998307ce4`)
-- **What went wrong:** The formalized theorem claims no nontrivial elementary self-embedding of a two-step rank segment $V_{\lambda+2}$, but it is literally false as stated.
-- **Root cause:** Two independent formalization bugs. First, `Bagaria.Universe.rank` is only constrained on ordinals and left unconstrained on non-ordinals, permitting a counterexample built on `ZFSet` with pushed ranks and an elementary shift on $(\omega^\omega \cdot \omega + 2, <)$. Second, `SatisfiesZF` omits the Axiom of Choice, so the intended ZFC theorem fails anyway (by Schlutzenberg `2006.01077`).
+### F2. `Bagaria.kunen_no_segment_embedding` (`1e0fe656-d6c1-40bb-b8b8-ceb998307ce4`) and `Bagaria.*` suite
+- **What went wrong:** `Bagaria.kunen_no_segment_embedding` claims no nontrivial elementary self-embedding of a two-step rank segment $V_{\lambda+2}$, but it is literally false as stated. Moreover, the surrounding `Bagaria` Berkeley-cardinal definitions admit trivial vacuous witnesses.
+- **Root cause:** First, `Bagaria.Universe.rank` is only constrained on ordinals and left unconstrained on non-ordinals, permitting a counterexample built on `ZFSet` with pushed ranks and an elementary shift on $(\omega^\omega \cdot \omega + 2, <)$. Second, `SatisfiesZF` omits the Axiom of Choice, so the intended ZFC theorem fails anyway (by Schlutzenberg `2006.01077`). Third, the `Bagaria` definitions allow `berkeley 0` and `clubBerkeley 1` to hold vacuously.
 - **Fix:** Audited and skipped. Do not build on `Bagaria.Universe`.
 
 ### F3. `OmegaLogic` suite (`Def_OmegaLogic_Provability.UniversallyBaire` + quantifier-scope bugs)
@@ -107,6 +107,8 @@ Always audit every target theorem and all of its imported definitions BEFORE inv
   - Missing `(2 : ℕ) ≠ 3` inside `simp only` left residual goal branches in `Sol_KunenZF_ulam_stationary_split_succ.lean`.
   - Unused theorem hypotheses (like `hcof` in `_cof_omega`) trigger unused-variable warnings (silence explicitly with `let _ := hcof`).
   - `BaireMeasurableSet` of closed singletons in `K` without a `MeasurableSpace K` instance: use `(isClosed_singleton.preimage hf).isOpen_compl.baireMeasurableSet.of_compl` instead of `.measurableSet.baireMeasurableSet`.
+  - Calling `r_isPowerset _ (by omega : (1 : ℕ) ≠ 1007) ⟨by omega, by omega⟩` inside `simp only` leaves implicit variable indices as metavariables so `omega` fails (pass explicit `(p := 1) (x := 0)`).
+  - Breaking a multi-argument rewrite call across lines inside `simpa [...]` can trigger a Lean parser error when indentation aligns with or falls left of the lemma name (extract `have h0 := ...` and `rw [...]` cleanly instead).
 
 ### L4. Disk space, secret hygiene, and Prove2Me verification queue
 - **Pitfalls:**

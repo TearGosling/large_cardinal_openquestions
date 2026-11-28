@@ -1,8 +1,8 @@
 # Research State
 
-Living progress report for our open-problem program, plus the complete registry of machine-checked Lean 4 theorems and Prove2Me submissions (`teargosling`, currently 13/13 first-try `ACCEPTED`, `trust: 13`).
+Living progress report for our open-problem program, plus the complete registry of machine-checked Lean 4 theorems and Prove2Me submissions (`teargosling`, currently 14/14 first-try `ACCEPTED`, `trust: 14`).
 
-Last updated: 2026-11-27.
+Last updated: 2026-11-28.
 
 ---
 
@@ -10,7 +10,7 @@ Last updated: 2026-11-27.
 
 | Target | Mathematical Status | Formalization Status | Current Milestone |
 | :--- | :--- | :--- | :--- |
-| **Kunen inconsistency in $\mathrm{ZF}$** (`¬ (M ⊨ reinhardtTheory)` for `[Nonempty M]`) | **Open** (since 1971, McCallum 2026 withdrawn) | **Sound** (with `[Nonempty M]`, site original `1deb2a22` hit `PEmpty` bug) | Base Camp 0, Camp 1 (Gaifman + Suzuki), and Camp 2 (Ulam + ZFC Kunen) all Proved. Entering Camp 3 (choiceless `ZF(j)` structure theory). |
+| **Kunen inconsistency in $\mathrm{ZF}$** (`¬ (M ⊨ reinhardtTheory)` for `[Nonempty M]`) | **Open** (since 1971, McCallum 2026 withdrawn) | **Sound** (with `[Nonempty M]`, site original `1deb2a22` hit `PEmpty` bug) | Base Camp 0, Camp 1 (Gaifman + Suzuki), Camp 2 (Ulam + ZFC Kunen), and Camp 3a (critical sequence, choiceless strong inaccessibility, and normal measures in pure `ZF(j)`) all Proved on Prove2Me. |
 | **Woodin's $\Omega$-conjecture** (`OmegaLogic.omega_conjecture`) | **Open** (completeness open, soundness proved by Woodin) | **Blocked by site bug** (`UniversallyBaire` on $\omega^\omega$ refutes even soundness under CH) | Audited and catalogued in `DEAD_ENDS.md`. Not targeting unpatched site version. |
 | **Erdős–Hajnal $\omega$-Jónsson functions** (ZFC combinatorial engine of Kunen 1971) | Proved (1966) | **Complete** | Proved in full generality and `_cof_omega` specialization on Prove2Me. |
 
@@ -57,6 +57,16 @@ All Kunen and $\omega$-Jónsson files below are mirrored under `lean/` in this r
   - **Prove2Me:** theorem `abdf67f2-a0b0-50a5-9aaf-7f6356562f73` (`Proved`), accepted submission `41dcebde-4041-4937-9128-d8cb49cc2b3d` (linked to Base Camp 0 and Ulam)
   - **Summary:** Proves Kunen's inconsistency theorem (1971) in `ZFC(j)` via Woodin's stationary-splitting proof: from a nonempty model `M ⊨ zfcReinhardtTheory`, constructs `κ = crit(j)` and `λ = sup_n κ_n` (fixed by `j`), applies `ulam_stationary_split_succ` to partition `Cof_ω(λ⁺)` into `κ`-many stationary sets `S`, constructs the club `C = {β ∈ λ⁺ | ∀ α ∈ β, j(α) ∈ β}` where every `β ∈ Cof_ω(λ⁺) ∩ C` is fixed by `j`, picks `β ∈ j(S)(κ) ∩ C`, locates `α < κ` with `β ∈ S(α)`, and derives `β ∈ j(S)(α) ∩ j(S)(κ)` with `α ≠ κ`, contradicting disjointness of `j(S)`.
 
+- **`KunenZF_critical`** (Camp 3a Definition)
+  - **File:** `lean/Definitions/Def_KunenZF_critical.lean` (123 lines)
+  - **Prove2Me:** definition `b075f362-9098-4f9f-8a36-ebe58aeeaad8` (`PUBLISHED`)
+  - **Summary:** Semantic predicates on `{∈}`-structures for `IsPowZ`, von Neumann hierarchy `IsVSeqZ` / `IsVAtZ`, infinite regularity `IsRegularCardZ`, choiceless strong inaccessibility `IsInaccessibleZ` (Goldberg–Schlutzenberg 2020/2024 p. 2, Schlutzenberg 2020 §1.1), and nonprincipal `κ`-complete normal ultrafilters `IsNormalMeasureZ` / `IsMeasurableZ`, plus `jApp`, `IsCritPointJ`, and `IsCritSeqJ` on `{∈, j}`-structures.
+
+- **`KunenZF.reinhardt_critical_seq_measurable`** (Camp 3a Summit)
+  - **Files:** `lean/Theorems/Thm_KunenZF_reinhardt_critical_seq_measurable.lean` (31 lines), `lean/Solutions/Sol_KunenZF_reinhardt_critical_seq_measurable.lean` (2,840 lines)
+  - **Prove2Me:** theorem `4d62b9a8-b014-5fe3-ae0f-1d06c125e797` (`Proved`), accepted submission `12d1f4aa-5870-457b-b99b-ce8b95555fbf` (linked to Base Camp 0 `KunenZF.nontrivial_moves_ordinal_nonempty`, full transitive axiom closure verified as `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero warnings)
+  - **Summary:** Proves in pure `ZF(j)` (zero Choice, zero DC) that every nonempty model `M ⊨ reinhardtTheory` admits `ω`, `κ₀ = crit(j)`, the strictly increasing critical sequence `seq = ⟨κ_n | n ∈ ω⟩`, and `lam = κ_ω(j) = ⋃_{n ∈ ω} κ_n` such that `κ₀ ∈ j(κ₀)`, `j` fixes every element of `V_{κ₀}`, every `κ_n` is an infinite regular cardinal, strongly inaccessible (`IsInaccessibleZ`), and measurable (`IsMeasurableZ`, witnessed by `U = {X ⊆ κ₀ | κ₀ ∈ j(X)}` and transported by elementarity), while `lam` is a cardinal of countable cofinality, fixed by `j`, and the least ordinal fixed point of `j` strictly above `κ₀`.
+
 ### B. Linked Wrapper Reductions on Prove2Me
 
 - **`LefebvreVariations.nontrivial_moves_ordinal_nonempty`**
@@ -92,7 +102,7 @@ Stored in `/hdd/prove2me/prove2me_workspace/Solutions/` (part of the Singular Ca
 
 Every theorem below holds in pure `ZF(j)` (no Choice, no DC) and builds verified reusable machinery directly toward the open problem:
 
-1. **Camp 3a (Critical sequence & local restrictions in `ZF(j)`):** Formalize `crit(j)`, the critical sequence `κ_n(j)`, `λ = κ_ω(j)`, `j(λ) = λ`, `cf(λ) = ω`, measurability and inaccessibility of each `κ_n`, and `∀ α ≥ λ, ∃ k : V_α ≺ V_α` (by restricting `j` and reflecting via least counterexample).
+1. **Camp 3a (Critical sequence & measurability package in `ZF(j)`, Proved on Prove2Me):** Published `KunenZF_critical` (`b075f362-9098-4f9f-8a36-ebe58aeeaad8`) and proved `KunenZF.reinhardt_critical_seq_measurable` (`4d62b9a8-b014-5fe3-ae0f-1d06c125e797`, sub `12d1f4aa-5870-457b-b99b-ce8b95555fbf`). Next optional Camp 3a extension: `∀ α ≥ λ, ∃ k : V_α ≺ V_α` (local restrictions via reflection).
 2. **Camp 3b (Mohammd 2025 Theorem 2.2 in `ZF(j)`):** Prove that for every regular cardinal `δ > crit(j)` fixed by `j`, no function `g : δ → δ` in `ran(j)` eventually dominates `j ↾ δ`. Clean, self-contained 1-page choiceless theorem building club/fixed-point machinery in `ZF(j)`.
 3. **Camp 3c (Goldberg 2021 Wellordered Collection & Proper Class of Regular Cardinals):** Formalize `arXiv:2106.05916` Theorems 2.20 and 2.24 in `ZF(j)` (proving `reinhardtTheory` implies a proper class of regular cardinals without Choice!).
 4. **Camp 3d (Goldberg–Schlutzenberg Periodicity at $V_\alpha$):** Formalize Theorem 1.1 of `arXiv:2006.01103` (for nontrivial elementary $j : V_\alpha \to V_\alpha$ in `ZF`, $j$ is definable over $V_\alpha$ from parameters iff $\alpha$ is odd), extending our Camp 1 Gaifman/Suzuki engine to rank segments.
