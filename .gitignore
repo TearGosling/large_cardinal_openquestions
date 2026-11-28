@@ -1,0 +1,28 @@
+# Lean / Lake build outputs
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+*.hash
+*.c
+*.o
+*.setup.json
+
+# Credentials and environment files (never commit secrets)
+credentials.json
+*.key
+*.pem
+.env
+.env.*
+p2m-env
+
+# Local PDF archive lives outside this repo (/hdd/prove2me/research_papers)
+*.pdf
+
+# OS and Python noise
+__pycache__/
+*.pyc
+.DS_Store
+*~
+*.swp

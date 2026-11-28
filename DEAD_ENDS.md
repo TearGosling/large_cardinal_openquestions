@@ -1,0 +1,115 @@
+# Dead Ends, Bugs, and Pitfalls
+
+**THE MOST IMPORTANT FILE IN THIS REPOSITORY.** Every failed proof idea, mathematical barrier, Prove2Me formalization bug, and Lean 4 engineering trap is logged here with its exact root cause and fix so we never repeat a mistake across sessions.
+
+---
+
+## 1. Mathematical Dead Ends in Attacking Kunen in $\mathrm{ZF}$
+
+### M1. Attempting to refute $j : V_{\lambda+2} \prec V_{\lambda+2}$ in $\mathrm{ZF}$ or $\mathrm{ZF} + \lambda\text{-DC}$
+- **What fails:** Every classical ZFC proof of Kunen's inconsistency actually proves the stronger local statement "there is no nontrivial elementary $j : V_{\lambda+2} \to V_{\lambda+2}$". Trying to adapt any local $V_{\lambda+2}$ argument to $\mathrm{ZF}$ (or even $\mathrm{ZF} + \lambda\text{-DC}$) is a mathematical dead end.
+- **Root cause:** Farmer Schlutzenberg (`arXiv:2006.01077`, published JML 2025, Hausdorff Medal 2026) proved that $\mathrm{ZF} + I_{0,\lambda}$ ($\lambda$ even) produces a proper-class transitive inner model satisfying $\mathrm{ZF} + I_{0,\lambda} + \exists k : V_{\lambda+2} \prec V_{\lambda+2}$, preserving $\lambda\text{-DC}$ when $\lambda$ is a limit ordinal. Thus any refutation of $j : V_{\lambda+2} \prec V_{\lambda+2}$ in $\mathrm{ZF} + \lambda\text{-DC}$ would refute $\mathrm{ZFC} + I_0$!
+- **Fix / Rule:** Any genuine attempt to refute Reinhardt cardinals in $\mathrm{ZF}$ MUST essentially use $V_{\lambda+3}$, higher ranks above $\lambda+2$, or global amenability of $j : V \to V$ across all ordinals.
+
+### M2. Running Kunen's $\omega$-Jónsson function proof without Choice
+- **What fails:** Trying to build an Erdős–Hajnal $\omega$-Jónsson function $f : [\lambda]^\omega \to \lambda$ in $\mathrm{ZF}$ (or from $\mathrm{ZF}(j)$) and applying it to $j''\lambda$.
+- **Root cause:** Erdős–Hajnal's construction uses Choice essentially (selecting class representatives for finite-difference and tail-equivalence relations on $\lambda$ and well-ordering $\lambda$ / its subsets). In fact, if $j : V \to V$ is elementary with $\lambda = \kappa_\omega(j)$, then NO $\omega$-Jónsson function on $\lambda$ can exist in $V$ (since Kunen's 1971 deduction from an $\omega$-Jónsson function on $\lambda$ to a contradiction uses zero further Choice!).
+- **Fix / Rule:** Treat the non-existence of an $\omega$-Jónsson function on $\lambda$ as a *consequence* of `ZF(j) + Reinhardt`, not as a contradiction unless another axiom produces one.
+
+### M3. Running Woodin's Ulam stationary-splitting proof without Choice
+- **What fails:** Trying to split $\mathrm{Cof}_\omega(\lambda^+)$ (or $\mathrm{Cof}_\omega(\delta)$ for some regular $\delta > \lambda$) into $\lambda$-many disjoint stationary sets in $\mathrm{ZF}(j)$ and hitting a fixed-point contradiction at $\mathrm{crit}(j)$.
+- **Root cause:** Two independent failures without Choice. First, Ulam's matrix splitting needs simultaneous injections $\beta \hookrightarrow \lambda$ for all $\beta < \lambda^+$ and regularity of $\lambda^+$. Second, and far deeper, Gabriel Goldberg (`arXiv:2106.05916`, Theorems 3.13 and 4.11) proved in pure $\mathrm{ZF}(j)$ that for a club class of cardinals $\kappa$, either $\kappa$ or $\kappa^+$ is measurable, and for all sufficiently large regular $\delta$, every thin stationary subset (including $S^\delta_\omega$) is a disjoint union of at most $\kappa_\omega(j)$ atoms of the club filter! You cannot split $S^\delta_\omega$ into $\delta$-many disjoint stationary sets in $\mathrm{ZF}(j)$!
+- **Fix / Rule:** Do not attempt Ulam/Solovay stationary-splitting contradictions in pure $\mathrm{ZF}(j)$. Instead, study the *rigidity* of the $\le \kappa_\omega(j)$ club-filter atoms (Goldberg's Ketonen order approach).
+
+### M4. Extending Suzuki's definability diagonalization to an arbitrary class symbol $j$
+- **What fails:** Trying to mimic Suzuki (1999) by picking the "least critical point" of all nontrivial elementary embeddings $V \to V$ and contradicting elementarity via $j(\kappa_0)$.
+- **Root cause:** In Suzuki's proof, fixing a single pure formula $\delta(x, y, \vec{p})$ lets `V` quantify over all set parameters $\vec{p}$ and use Gaifman's Lemma to express "$\delta(\cdot, \cdot, \vec{p})$ is a nontrivial elementary embedding" as a single pure $\{\in\}$-formula. That allows `j` to be elementary for the formula defining the least critical point $\kappa_0$! In `ZF(j)`, $j$ is an uninterpreted class function symbol, and `ElemSchema` ONLY holds for pure $\{\in\}$-formulas (NOT formulas mentioning $j$). Applying $j$ to a property defined using $j$ is invalid.
+- **Fix / Rule:** Whenever writing an argument in `ZF(j)`, check explicitly whether every formula pushed across $j$ is a pure `{∈}`-formula (`incl.onBoundedFormula φ`).
+
+### M5. Omitting $j$-Separation / $j$-Collection (the Wholeness Axiom trap)
+- **What fails:** Working in a model of $\mathrm{ZF}$ plus an external elementary $j : V \to V$ without using `IsSeparationJ` or `IsCollectionJ`.
+- **Root cause:** Even with full ZFC (and even $V = \mathrm{HOD}$!), Corazza's Wholeness Axiom $\mathrm{ZFC} + \mathrm{WA}$ (which omits Replacement/Collection for $j$) is consistent relative to $I_3$ (Hamkins `arXiv:math/9902079`). Moreover, nonstandard countable models of $\mathrm{ZF}$ admit external elementary self-embeddings.
+- **Fix / Rule:** Any genuine proof of Kunen's inconsistency in $\mathrm{ZF}(j)$ (or $\mathrm{ZFC}(j)$) MUST invoke `IsSeparationJ` or `IsCollectionJ` (for example, to form the critical sequence $\langle \kappa_n \mid n \in \omega \rangle$ as a set in $M$).
+
+### M6. Unverified continuity claims for Skolem functions at $V_{\lambda+3}$ (McCallum 2026)
+- **What fails:** Claiming a refutation of $\Sigma_1$-elementary $j : V_{\lambda+3} \prec V_{\lambda+3}$ in $\mathrm{ZF}$ by asserting continuity of Skolem functions.
+- **Root cause:** Rupert McCallum's January 2026 preprint (`arXiv:2601.10231`) attempted this route and was withdrawn in August 2026 after an error was identified in the continuity claim for Skolem functions in the final section.
+- **Fix / Rule:** Never assume Skolem functions exist, are well-defined without Choice, or commute continuously with limit unions or $j$ without a completely formal Lean proof from `ZFj`.
+
+### M7. Attempting to use $V = \mathrm{HOD}(X)$ or set-ground rigidity on iterates $N_\alpha$
+- **What fails:** Trying to contradict $j : V \to V$ by reducing $V$ to a set-generic extension of $\mathrm{HOD}$ or of an iterate $N_\omega$.
+- **Root cause:** Farmer Schlutzenberg (`arXiv:2002.01215`, Theorems 3.14, 3.19, 3.21; `arXiv:2402.04065`, Lemmas 2.5–2.6) proved in $\mathrm{ZF}(j)$ that $V \ne \mathrm{HOD}(X)$ for every set $X$, $j \upharpoonright \mathrm{Ord}$ is never amenable to $\mathrm{HOD}(X)$ or $N_\omega[A]$, and although every set is set-generic over $N_\omega$, $N_\omega$ is NEVER a set-ground of $V$.
+- **Fix / Rule:** Do not assume set-genericity of every individual set over $N_\omega$ implies $V$ is a set-generic extension of $N_\omega$.
+
+---
+
+## 2. Prove2Me Platform Formalization Bugs We Caught
+
+Always audit every target theorem and all of its imported definitions BEFORE investing proof effort!
+
+### F1. Missing `[Nonempty M]` in original `KunenZF` theorems (`PEmpty` vacuous satisfaction)
+- **Affected Prove2Me theorems:**
+  - `KunenZF.nontrivial_moves_ordinal` (`36b8ebf2-eb1f-4f04-8667-9af15b50b1f8`, Disproved)
+  - `KunenZF.suzuki_no_definable_reinhardt` (`7f8c16fc-bf14-440b-9b76-fe80c1beaeac`, Disproved)
+  - `KunenZF.kunen_inconsistency_zfc` (`a5398c4b-52b3-4e6c-b06c-06227a565995`, Disproved)
+  - `KunenZF.kunen_inconsistency_zf` (`1deb2a22-5489-4f56-ac2d-a981c1ae996f`, Disproved via Erwan Lefebvre's `PEmpty` submission `7e785ccf-171e-4004-9ec6-7bc8369fac9b`)
+- **Root cause:** `SFormula.close` and `SFormulaJ.closeJ` wrap every formula in `Formula.iAlls (Fin (varBound φ + 1))`. Because `varBound φ + 1 ≥ 1`, even existential axioms like `closeJ nontrivFormula` and `close infinity` have an outer universal quantifier over `Fin (N + 1) → M`, which holds vacuously when `M = PEmpty`! Thus `PEmpty` models `reinhardtTheory` and `zfcReinhardtTheory`.
+- **Fix:** Always require `[Nonempty M]` in every semantic non-existence theorem (this is why all our proved theorems carry `_nonempty`). Note that `KunenZF.kunen_inconsistency_zf` showing `Disproved` on the website is purely a `PEmpty` artifact, while the real open problem requires `[Nonempty M]`.
+
+### F2. `Bagaria.kunen_no_segment_embedding` (`1e0fe656-d6c1-40bb-b8b8-ceb998307ce4`)
+- **What went wrong:** The formalized theorem claims no nontrivial elementary self-embedding of a two-step rank segment $V_{\lambda+2}$, but it is literally false as stated.
+- **Root cause:** Two independent formalization bugs. First, `Bagaria.Universe.rank` is only constrained on ordinals and left unconstrained on non-ordinals, permitting a counterexample built on `ZFSet` with pushed ranks and an elementary shift on $(\omega^\omega \cdot \omega + 2, <)$. Second, `SatisfiesZF` omits the Axiom of Choice, so the intended ZFC theorem fails anyway (by Schlutzenberg `2006.01077`).
+- **Fix:** Audited and skipped. Do not build on `Bagaria.Universe`.
+
+### F3. `OmegaLogic` suite (`Def_OmegaLogic_Provability.UniversallyBaire` + quantifier-scope bugs)
+- **Affected Prove2Me theorems:**
+  - `OmegaLogic.omega_conjecture` (`23858964-2d3d-43db-8525-f19ffbe7529d`)
+  - `OmegaLogic.omega_soundness` (`1c8e0aed-e608-4768-9b13-2b015f3e006f`)
+  - `OmegaLogic.soundness_iff_satisfiable_imp_consistent` (`735f1541-5a2e-4229-bd3c-3f70ac20ba62`)
+  - `OmegaLogic.completeness_iff_consistent_imp_satisfiable` (`e69fb4f4-d8cf-4fc0-afdb-71be759c96bd`)
+- **Root cause 1 (`UniversallyBaire` bug in `cb6b7da1-f7ed-40b9-a91b-b9531275f9b1`):** `UniversallyBaire A` is defined for `A : Set (ℕ → ℕ)` as `∀ (K : Type u) [CompactSpace K] [T2Space K] (f : K → ℕ → ℕ), Continuous f → BaireMeasurableSet (f ⁻¹' A)`. Unlike Cantor space $2^\omega$ or locally compact $\mathbb{R}$, every compact subset $C$ of Baire space $\omega^\omega$ (`ℕ → ℕ`) is nowhere dense (bounded coordinatewise by some $g \in \omega^\omega$). Therefore ANY set $A \subseteq \omega^\omega$ with countable compact intersections satisfies Lean's `UniversallyBaire A` (because $f(K)$ is compact, $A \cap f(K)$ is countable, and $f^{-1}(A) = \bigcup_{y \in A \cap f(K)} f^{-1}(\{y\})$ is a countable union of closed sets, hence Baire-measurable, which we verified directly in Lean).
+  - Under $\mathrm{ZFC} + \text{ProperClassWoodin} + \mathrm{CH}$ (consistent relative to $\mathrm{ZFC} + \text{ProperClassWoodin}$ via small $\sigma$-closed collapse $\mathrm{Coll}(\omega_1, 2^{\aleph_0})$), a length-$\omega_1$ transfinite recursion enumerating all CTMs $\langle M_\alpha \mid \alpha < \omega_1 \rangle$ and all bounding functions $\langle g_\alpha \mid \alpha < \omega_1 \rangle$ picks at each stage $\alpha$ an $M_\alpha$-generic $\omega$-sequence of Cohen reals $\vec{c}$ avoiding $\bigcup_{\beta < \alpha} K_{g_\beta}$ and prior points, selects $S_\alpha \subseteq \omega$ outside the countable model $M_\alpha[\vec{c}]$, puts $\{c_n \mid n \in S_\alpha\}$ into $A$, and puts $\{c_n \mid n \notin S_\alpha\}$ into a disjoint set $B$. The resulting set $A$ satisfies `UniversallyBaire A` while NO CTM is `StronglyClosed M A`, making `OmegaProvable ∅ ⊥` vacuously true and `OmegaValid ∅ ⊥` false (`B = ULift Bool`, `α = 0`).
+  - **Consequence:** Neither `OmegaLogic.omega_soundness` nor `OmegaLogic.omega_conjecture` can be proved in Lean from the current definitions! (Conversely, turning this into a ZFC-only Lean disproof without CH hits a wall when $\mathfrak{b} > \aleph_1$, since every subset of $\omega^\omega$ with countable compact intersections must then be countable.)
+- **Root cause 2 (Quantifier scope in `soundness_iff` / `completeness_iff`):** `(T : Set Sent)` is placed outside the `↔` instead of quantified inside both sides. At `T = ∅`, `OmegaSatisfiable ∅` is trivially true (`B = ULift Bool`, `α = 0`), so `completeness_iff ∅` collapses to asserting unconditional $\Omega$-completeness (`∀ φ, ∅ ⊨_Ω φ → ∅ ⊢_Ω φ`) in ZFC with zero large-cardinal assumptions!
+- **Fix:** If we ever formalize $\Omega$-logic soundness, publish a fixed `UniversallyBaire` using Cantor space `ℕ → Bool` (or `ℝ`, or arbitrary topological spaces) and move `∀ T` inside both sides of Facts 3.4 and 3.9.
+
+---
+
+## 3. Our Own Proof-Attempt Mistakes and Fixes
+
+### P1. Naive `max(S)` + strong cardinal induction for Erdős–Hajnal $\omega$-Jónsson functions
+- **What went wrong:** First attempted to prove `LefebvreVariations.omega_jonsson_function_exists` by taking $\max(S)$ / $\sup(S)$ and applying strong induction on cardinals.
+- **Root cause:** Fails completely at singular limit cardinals such as $\aleph_\omega$ on sparse subsets $A = \bigcup_{n < \omega} [\aleph_{2n+1}, \aleph_{2n+1} + \aleph_{2n})$, where $|A| = \aleph_\omega$ yet $|A \cap \alpha| < |\alpha|$ for every $\alpha \in A$.
+- **Fix:** Switched to `initPart` + `TailEqv` equivalence classes on `ℕ ↪o κ` + `packFun` + descending-chain diagonalization (`Sol_LefebvreVariations_omega_jonsson_function_exists.lean`, 479 lines, accepted first try).
+
+### P2. `Set.Iio c.ord` universe-bump (`Type (u + 1)`) trap
+- **What went wrong:** Tried to transfer `κ : Type u` to `Set.Iio (Cardinal.mk κ).ord` to get an initial-ordinal well-ordering.
+- **Root cause:** `Ordinal.{u}` lives in `Type (u + 1)`, so `Set.Iio c.ord : Type (u + 1)` does not share the universe `u` of `κ : Type u`.
+- **Fix:** Use `Cardinal.exists_ord_eq κ` and `linearOrderOfSTO` to equip `κ : Type u` directly with an initial-ordinal well-ordering in the same universe `u`, and use `Ordinal.card_typein` to prove `#(Set.Iio α) < #κ`.
+
+---
+
+## 4. Lean 4 / Mathlib (`0df444a36`) & Workflow Pitfalls
+
+### L1. Heartbeat timeouts (`200000`) in large first-order proofs
+- **What went wrong:** `ulam_main` in `Sol_KunenZF_ulam_stationary_split_succ.lean` exceeded Lean's default 200,000 heartbeat limit when combining matrix extraction and row selection in one monolithic proof block.
+- **Fix:** Split complex semantic proofs into clean intermediate helper lemmas (`ulam_find_unbounded_row` + `ulam_main`). Never bump `maxHeartbeats` to paper over an unfactored proof unless unavoidable.
+
+### L2. Dependent motive mismatch when rewriting inside `dif_pos`
+- **What went wrong:** In `packFun`, rewriting `hinit` before `hchoose` inside `dif_pos hex` caused a dependent motive error on the proof argument `hex`.
+- **Fix:** Always rewrite `hchoose` (`Classical.choose_spec`) before rewriting terms that appear in the decidable condition of `dif_pos`.
+
+### L3. Mathlib `0df444a36` deprecations, linters, and `simp only` gotchas
+- **Pitfalls hit:**
+  - `letI` / `haveI` inside `Prop`-returning lemmas triggers `linter.style.haveILetI` (use `let` / `have`).
+  - `Cardinal.ord_eq` is deprecated (use `Cardinal.exists_ord_eq`).
+  - `Set.Infinite.diff` and `Set.diff_subset` are deprecated (use `Set.Infinite.sdiff` and `Set.sdiff_subset`).
+  - Missing `(2 : ℕ) ≠ 3` inside `simp only` left residual goal branches in `Sol_KunenZF_ulam_stationary_split_succ.lean`.
+  - Unused theorem hypotheses (like `hcof` in `_cof_omega`) trigger unused-variable warnings (silence explicitly with `let _ := hcof`).
+  - `BaireMeasurableSet` of closed singletons in `K` without a `MeasurableSpace K` instance: use `(isClosed_singleton.preimage hf).isOpen_compl.baireMeasurableSet.of_compl` instead of `.measurableSet.baireMeasurableSet`.
+
+### L4. Disk space, secret hygiene, and Prove2Me verification queue
+- **Pitfalls:**
+  - Root `/` is ~95% full, so ALL Lean caches, papers, and repos MUST stay under `/hdd/prove2me` (13 TB free). Never touch `/hdd/pvnp`.
+  - NEVER commit `credentials.json`, API keys, `p2m-env`, `.lake/`, or copyrighted PDFs into this public Git repository.
+  - Prove2Me's verification queue can take 10–25 minutes in `PENDING` before transitioning to `SKETCH_ACCEPTED` / `ACCEPTED`. Never resubmit a queued `submission_id`, and always poll the existing submission until terminal status.

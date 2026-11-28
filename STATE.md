@@ -1,0 +1,99 @@
+# Research State
+
+Living progress report for our open-problem program, plus the complete registry of machine-checked Lean 4 theorems and Prove2Me submissions (`teargosling`, currently 13/13 first-try `ACCEPTED`, `trust: 13`).
+
+Last updated: 2026-11-27.
+
+---
+
+## 1. Open Questions Dashboard
+
+| Target | Mathematical Status | Formalization Status | Current Milestone |
+| :--- | :--- | :--- | :--- |
+| **Kunen inconsistency in $\mathrm{ZF}$** (`¬ (M ⊨ reinhardtTheory)` for `[Nonempty M]`) | **Open** (since 1971, McCallum 2026 withdrawn) | **Sound** (with `[Nonempty M]`, site original `1deb2a22` hit `PEmpty` bug) | Base Camp 0, Camp 1 (Gaifman + Suzuki), and Camp 2 (Ulam + ZFC Kunen) all Proved. Entering Camp 3 (choiceless `ZF(j)` structure theory). |
+| **Woodin's $\Omega$-conjecture** (`OmegaLogic.omega_conjecture`) | **Open** (completeness open, soundness proved by Woodin) | **Blocked by site bug** (`UniversallyBaire` on $\omega^\omega$ refutes even soundness under CH) | Audited and catalogued in `DEAD_ENDS.md`. Not targeting unpatched site version. |
+| **Erdős–Hajnal $\omega$-Jónsson functions** (ZFC combinatorial engine of Kunen 1971) | Proved (1966) | **Complete** | Proved in full generality and `_cof_omega` specialization on Prove2Me. |
+
+---
+
+## 2. Proved Lean 4 Theorem & Definition Registry
+
+All Kunen and $\omega$-Jónsson files below are mirrored under `lean/` in this repository (source workspace: `/hdd/prove2me/prove2me_workspace/`). Every solution compiles with zero `sorry`, zero warnings, and axioms `[propext, Classical.choice, Quot.sound]`.
+
+### A. Core Kunen in ZF/ZFC Ladder (Mission `055dd4d3-430c-4cb5-9f2b-d64b2fde04d2`)
+
+- **`KunenZF.nontrivial_moves_ordinal_nonempty`** (Base Camp 0)
+  - **File:** `lean/Solutions/Sol_KunenZF_nontrivial_moves_ordinal_nonempty.lean` (2,142 lines)
+  - **Prove2Me:** theorem `b0796785-6c7a-5c44-b667-39058c11cb0f` (`Proved`), accepted submission `02205f8f-1aee-4483-975b-f4e82f8589d6`
+  - **Summary:** Proves in $\mathrm{ZF}(j)$ (without Choice) that no nonempty structure models `reinhardtTheory ∪ {closeJ fixesOrdinalsFormula}`. Any nontrivial elementary $j : V \to V$ moves an ordinal, so $\mathrm{crit}(j)$ exists by Foundation. Built via internal von Neumann hierarchy `V_α` and rank induction inside `M`.
+
+- **`KunenZF_godel`** (Camp 1 Definition)
+  - **File:** `lean/Definitions/Def_KunenZF_godel.lean` (115 lines)
+  - **Prove2Me:** definition `81b88528-726c-56cf-bfc0-7edb85b5624e` (`PUBLISHED`)
+  - **Summary:** Semantic definitions of membership, Kuratowski pairs, the 12 Gödel set operations, and `IsGodelCofinalEmb k` on any `setLangJ`-structure `M`.
+
+- **`KunenZF.gaifman_elem_of_godel_cofinal`** (Camp 1 Engine)
+  - **File:** `lean/Solutions/Sol_KunenZF_gaifman_elem_of_godel_cofinal.lean` (3,445 lines)
+  - **Prove2Me:** theorem `7c366cb1-bbdb-465f-b8dd-7bd5e7657113` (`Proved`), accepted submission `2b1e4a3d-074d-4fd4-a9c7-5231bbd99038`
+  - **Summary:** Proves Gaifman's Lemma (1974) in $\mathrm{ZF}(j)$ without Choice: every cofinal map `k : M → M` preserving membership and the 12 Gödel operations is fully elementary for all pure `{∈}`-formulas. Proved via bounded syntax `BForm`, Gödel truth sets `evalSet`, and Levy-hierarchy induction (`Levy n m`).
+
+- **`KunenZF.suzuki_no_definable_reinhardt_nonempty`** (Camp 1 Summit)
+  - **File:** `lean/Solutions/Sol_KunenZF_suzuki_no_definable_reinhardt_nonempty.lean` (3,026 lines)
+  - **Prove2Me:** theorem `037df04f-d4ee-4c40-8484-dff0349a9832` (`Proved`), accepted submission `2e4cdbba-b00c-4fbf-b388-4eafff4f0472`
+  - **Summary:** Proves Suzuki's theorem (1999) in $\mathrm{ZF}$ without Choice: for every pure `{∈}`-formula `δ`, no nonempty structure models `reinhardtDefinableTheory δ`. Expresses `IsGodelCofinalEmb` as a single first-order formula `isGoodEmbF δ`, selects the least ordinal `κ₀` moved by any parameter instance of `δ`, and derives `j(κ₀) = κ₀` vs `j(κ₀) > κ₀` via elementarity.
+
+- **`KunenZF_stationary`** (Camp 2 Definition)
+  - **File:** `lean/Definitions/Def_KunenZF_stationary.lean` (129 lines)
+  - **Prove2Me:** definition `af5aaad3-6ae2-4083-846e-719668343d0f` (`PUBLISHED`)
+  - **Summary:** Semantic predicates on `{∈}`-structures for ordinals, `ω`, functions, injections, cardinals, Hartogs successors `λ⁺`, cofinality bounds `cf(μ) > λ`, clubs, stationary sets, `Cof_ω`, and `κ`-indexed stationary partitions.
+
+- **`KunenZF.ulam_stationary_split_succ`** (Camp 2 Engine)
+  - **File:** `lean/Solutions/Sol_KunenZF_ulam_stationary_split_succ.lean` (5,708 lines)
+  - **Prove2Me:** theorem `f9d9eb1e-d378-4785-9613-1e3b3514d5f5` (`Proved`), accepted submission `c55c429e-29d1-4709-ad39-9a69378ea4bb`
+  - **Summary:** Proves Ulam's stationary splitting theorem inside any nonempty model `M ⊨ ZFC`: for every infinite cardinal `lam` and nonzero ordinal `κ ≤ lam`, the Hartogs successor `μ = lam⁺` satisfies `cf(μ) > lam` and `Cof_ω(μ)` partitions into `κ`-many disjoint stationary subsets of `μ`. Includes full internal proofs of Mostowski well-order collapse, Hartogs' theorem, Hessenberg's theorem, club intersections, and Ulam matrices.
+
+- **`LefebvreVariations.kunen_inconsistency_zfc_nonempty`** (Camp 2 Summit)
+  - **File:** `lean/Solutions/Sol_LefebvreVariations_kunen_inconsistency_zfc_nonempty.lean` (2,300 lines)
+  - **Prove2Me:** theorem `abdf67f2-a0b0-50a5-9aaf-7f6356562f73` (`Proved`), accepted submission `41dcebde-4041-4937-9128-d8cb49cc2b3d` (linked to Base Camp 0 and Ulam)
+  - **Summary:** Proves Kunen's inconsistency theorem (1971) in `ZFC(j)` via Woodin's stationary-splitting proof: from a nonempty model `M ⊨ zfcReinhardtTheory`, constructs `κ = crit(j)` and `λ = sup_n κ_n` (fixed by `j`), applies `ulam_stationary_split_succ` to partition `Cof_ω(λ⁺)` into `κ`-many stationary sets `S`, constructs the club `C = {β ∈ λ⁺ | ∀ α ∈ β, j(α) ∈ β}` where every `β ∈ Cof_ω(λ⁺) ∩ C` is fixed by `j`, picks `β ∈ j(S)(κ) ∩ C`, locates `α < κ` with `β ∈ S(α)`, and derives `β ∈ j(S)(α) ∩ j(S)(κ)` with `α ≠ κ`, contradicting disjointness of `j(S)`.
+
+### B. Linked Wrapper Reductions on Prove2Me
+
+- **`LefebvreVariations.nontrivial_moves_ordinal_nonempty`**
+  - **File:** `lean/Solutions/Sol_LefebvreVariations_nontrivial_moves_ordinal_nonempty.lean` (15 lines)
+  - **Prove2Me:** theorem `f61b43c5-35a1-4f78-88d4-bae9068fc999` (`Proved`), accepted submission `39149223-29bd-4b66-bb38-2e99b4413b48` (reduces directly to `KunenZF.nontrivial_moves_ordinal_nonempty`).
+
+- **`LefebvreVariations.suzuki_no_definable_reinhardt_nonempty`**
+  - **File:** `lean/Solutions/Sol_LefebvreVariations_suzuki_no_definable_reinhardt_nonempty.lean` (16 lines)
+  - **Prove2Me:** theorem `347ba379-b5e8-522a-a357-aafbc557180a` (`Proved`), accepted submission `8acfa932-f0e3-4761-9de3-ee0abd3af83a` (reduces directly to `KunenZF.suzuki_no_definable_reinhardt_nonempty`).
+
+### C. Infinitary Combinatorics Supporting Kunen's Original 1971 Proof
+
+- **`LefebvreVariations.omega_jonsson_function_exists`**
+  - **File:** `lean/Solutions/Sol_LefebvreVariations_omega_jonsson_function_exists.lean` (479 lines)
+  - **Prove2Me:** theorem `a07b557d-9001-536c-a45c-c724c791f426` (`Proved`), accepted submission `43067e3c-9836-4266-95e4-b105bf290a90`
+  - **Summary:** Proves Erdős–Hajnal's theorem for every infinite type `κ : Type u`: there exists `f : Set κ → κ` such that every `A ⊆ κ` of size `#κ` contains a countably infinite subset hitting every target `b : κ`. Proved via finite-difference representatives for `#κ = ℵ₀` and descending-chain diagonalization on `ℕ ↪o κ` modulo `TailEqv` for uncountable `κ`.
+
+- **`LefebvreVariations.omega_jonsson_function_exists_cof_omega`**
+  - **File:** `lean/Solutions/Sol_LefebvreVariations_omega_jonsson_function_exists_cof_omega.lean` (13 lines)
+  - **Prove2Me:** theorem `1f42de18-ee10-5ff8-bdc1-83c0beec9aeb` (`Proved`), accepted submission `c7d0527a-7e74-41ce-819a-01f306d2b551` (decomposition child: `LefebvreVariations.omega_jonsson_function_exists`).
+
+### D. Other Completed Prove2Me Set-Theory Milestones (Outside `lean/` Archive)
+
+Stored in `/hdd/prove2me/prove2me_workspace/Solutions/` (part of the Singular Cardinals Hypothesis mission):
+- `SingularCardinals.scott` (`340106ec-1c14-4ad3-937c-2121979e2ee1`, sub `6bb145c5-96bb-4c4b-a908-3e1ef46500e9`, 212 lines): Scott's theorem ($V = L$ refutes measurable cardinals).
+- `SingularCardinals.solovay` (`e37da9a8-e919-45d4-8959-8cf68306e30e`, sub `241462ef-7bb5-4aaa-beee-1a7c55a4ee01`, 480 lines): Solovay's theorem (SCH holds above a strongly compact cardinal).
+- `SingularCardinals.cf_eq_aleph0_of_least_sch_counterexample` (`793ae607-7e15-4204-815d-ec20e7ad7524`, sub `0d4a6184-d153-41be-96e5-adcd663ce140`, 287 lines): Silver's reduction of the least SCH counterexample to countable cofinality.
+- `JechSetTheory.sch_of_sch_cof_aleph0_same_univ` (`e4f1e645-0bce-4771-8fd1-462c2761e923`, sub `73fa9d3e-a30c-4a98-8346-16a447402da0`, 361 lines): Full SCH reduction to countable cofinality.
+
+---
+
+## 3. Immediate Camp 3 Roadmap (Pure `ZF(j)` Choiceless Structure Theory)
+
+Every theorem below holds in pure `ZF(j)` (no Choice, no DC) and builds verified reusable machinery directly toward the open problem:
+
+1. **Camp 3a (Critical sequence & local restrictions in `ZF(j)`):** Formalize `crit(j)`, the critical sequence `κ_n(j)`, `λ = κ_ω(j)`, `j(λ) = λ`, `cf(λ) = ω`, measurability and inaccessibility of each `κ_n`, and `∀ α ≥ λ, ∃ k : V_α ≺ V_α` (by restricting `j` and reflecting via least counterexample).
+2. **Camp 3b (Mohammd 2025 Theorem 2.2 in `ZF(j)`):** Prove that for every regular cardinal `δ > crit(j)` fixed by `j`, no function `g : δ → δ` in `ran(j)` eventually dominates `j ↾ δ`. Clean, self-contained 1-page choiceless theorem building club/fixed-point machinery in `ZF(j)`.
+3. **Camp 3c (Goldberg 2021 Wellordered Collection & Proper Class of Regular Cardinals):** Formalize `arXiv:2106.05916` Theorems 2.20 and 2.24 in `ZF(j)` (proving `reinhardtTheory` implies a proper class of regular cardinals without Choice!).
+4. **Camp 3d (Goldberg–Schlutzenberg Periodicity at $V_\alpha$):** Formalize Theorem 1.1 of `arXiv:2006.01103` (for nontrivial elementary $j : V_\alpha \to V_\alpha$ in `ZF`, $j$ is definable over $V_\alpha$ from parameters iff $\alpha$ is odd), extending our Camp 1 Gaifman/Suzuki engine to rank segments.
+5. **Camp 3e (Kunen under weak Choice / Coding Lemma):** Formalize Goldberg's Theorem 4.12 (`arXiv:2006.01084`) or Kunen in `ZF(j) + WO(V_{λ+1})`, isolating the exact weak-Choice threshold where inconsistency kicks in.
