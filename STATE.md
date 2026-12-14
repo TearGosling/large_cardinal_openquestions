@@ -1,8 +1,8 @@
 # Research State
 
-Living progress report for our open-problem program, plus the complete registry of machine-checked Lean 4 theorems and Prove2Me submissions (`teargosling`, currently 14/14 first-try `ACCEPTED`, `trust: 14`).
+Living progress report for our open-problem program, plus the complete registry of machine-checked Lean 4 theorems and Prove2Me submissions (`teargosling`, 15/15 first-try `ACCEPTED`, `trust: 15`).
 
-Last updated: 2026-11-28.
+Last updated: 2026-12-14.
 
 ---
 
@@ -10,7 +10,7 @@ Last updated: 2026-11-28.
 
 | Target | Mathematical Status | Formalization Status | Current Milestone |
 | :--- | :--- | :--- | :--- |
-| **Kunen inconsistency in $\mathrm{ZF}$** (`¬ (M ⊨ reinhardtTheory)` for `[Nonempty M]`) | **Open** (since 1971, McCallum 2026 withdrawn) | **Sound** (with `[Nonempty M]`, site original `1deb2a22` hit `PEmpty` bug) | Base Camp 0, Camp 1 (Gaifman + Suzuki), Camp 2 (Ulam + ZFC Kunen), and Camp 3a (critical sequence, choiceless strong inaccessibility, and normal measures in pure `ZF(j)`) all Proved on Prove2Me. |
+| **Kunen inconsistency in $\mathrm{ZF}$** (`¬ (M ⊨ reinhardtTheory)` for `[Nonempty M]`) | **Open** (since 1971, McCallum 2026 withdrawn) | **Sound** (with `[Nonempty M]`, site original `1deb2a22` hit `PEmpty` bug) | Base Camp 0, Camp 1 (Gaifman + Suzuki), Camp 2 (Ulam + ZFC Kunen), Camp 3a (critical sequence, choiceless strong inaccessibility, and normal measures in pure `ZF(j)`), and Camp 3b (Mohammd 2025 Theorem 2.2 in pure `ZF(j)`) all Proved and verified on Prove2Me. |
 | **Woodin's $\Omega$-conjecture** (`OmegaLogic.omega_conjecture`) | **Open** (completeness open, soundness proved by Woodin) | **Blocked by site bug** (`UniversallyBaire` on $\omega^\omega$ refutes even soundness under CH) | Audited and catalogued in `DEAD_ENDS.md`. Not targeting unpatched site version. |
 | **Erdős–Hajnal $\omega$-Jónsson functions** (ZFC combinatorial engine of Kunen 1971) | Proved (1966) | **Complete** | Proved in full generality and `_cof_omega` specialization on Prove2Me. |
 
@@ -67,6 +67,16 @@ All Kunen and $\omega$-Jónsson files below are mirrored under `lean/` in this r
   - **Prove2Me:** theorem `4d62b9a8-b014-5fe3-ae0f-1d06c125e797` (`Proved`), accepted submission `12d1f4aa-5870-457b-b99b-ce8b95555fbf` (linked to Base Camp 0 `KunenZF.nontrivial_moves_ordinal_nonempty`, full transitive axiom closure verified as `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero warnings)
   - **Summary:** Proves in pure `ZF(j)` (zero Choice, zero DC) that every nonempty model `M ⊨ reinhardtTheory` admits `ω`, `κ₀ = crit(j)`, the strictly increasing critical sequence `seq = ⟨κ_n | n ∈ ω⟩`, and `lam = κ_ω(j) = ⋃_{n ∈ ω} κ_n` such that `κ₀ ∈ j(κ₀)`, `j` fixes every element of `V_{κ₀}`, every `κ_n` is an infinite regular cardinal, strongly inaccessible (`IsInaccessibleZ`), and measurable (`IsMeasurableZ`, witnessed by `U = {X ⊆ κ₀ | κ₀ ∈ j(X)}` and transported by elementarity), while `lam` is a cardinal of countable cofinality, fixed by `j`, and the least ordinal fixed point of `j` strictly above `κ₀`.
 
+- **`KunenZF.reinhardt_no_eventually_dominating_in_range`** (Camp 3b Summit, Mohammd 2025 Theorem 2.2)
+  - **Files:** `lean/Theorems/Thm_KunenZF_reinhardt_no_eventually_dominating_in_range.lean` (29 lines), `lean/Solutions/Sol_KunenZF_reinhardt_no_eventually_dominating_in_range.lean` (3,532 lines)
+  - **Prove2Me:** `ACCEPTED` first try (private research mission milestone, self-contained, zero `sorry`, zero warnings, axioms `[propext, Classical.choice, Quot.sound]`)
+  - **Summary:** Proves Theorem 2.2 of Mohammd (2025, `arXiv:2505.00637`) in pure `ZF(j)` (zero Choice, zero DC): for every nonempty model `M ⊨ reinhardtTheory`, critical point `κ = crit(j)`, infinite regular cardinal `δ > κ` with `j(δ) = δ`, and function `g : δ → δ` in `ran(j)`, there is no `α < δ` such that `j(β) ≤ g(β)` for all `β ∈ [α, δ)`. Built via a reusable generic transfinite recursion engine (`transfinite_rec_delta` / `transfinite_rec_on_delta`) below regular `δ`, normal sequences `x` (for `f` with `j(f) = g`) and `y = j(x)`, unbounded common fixed points `D = C_x ∩ C_y ∩ C_{j ↾ δ}`, and a continuous enumeration `c : (κ + 1) → δ` whose value `γ = c(κ)` satisfies `γ < j(γ) ≤ g(γ) = y(γ + 1) < y(j(γ)) = j(γ)`.
+
+### A2. Open Target Theorem Stubs (Local Formalizations Mirrored in `lean/Theorems/`)
+
+- **`KunenZF.reinhardt_proper_class_regular`** (Camp 3c Target, Goldberg 2021 Theorem 2.20): `lean/Theorems/Thm_KunenZF_reinhardt_proper_class_regular.lean` (22 lines, `sorry` stub). Asserts in pure `ZF(j)` that every ordinal `α` lies below an infinite regular cardinal `δ` (`∀ α, IsOrdZ α → ∃ δ, IsRegularCardZ δ ∧ MemZ α δ`).
+- **`KunenZF.kunen_inconsistency_zf_nonempty`** (Open Goal): `lean/Theorems/Thm_KunenZF_kunen_inconsistency_zf_nonempty.lean` (16 lines, `sorry` stub). Proper `[Nonempty M]` formulation of the open Kunen inconsistency problem in pure `ZF(j)` (`¬ (M ⊨ reinhardtTheory)`).
+
 ### B. Linked Wrapper Reductions on Prove2Me
 
 - **`LefebvreVariations.nontrivial_moves_ordinal_nonempty`**
@@ -103,7 +113,7 @@ Stored in `/hdd/prove2me/prove2me_workspace/Solutions/` (part of the Singular Ca
 Every theorem below holds in pure `ZF(j)` (no Choice, no DC) and builds verified reusable machinery directly toward the open problem:
 
 1. **Camp 3a (Critical sequence & measurability package in `ZF(j)`, Proved on Prove2Me):** Published `KunenZF_critical` (`b075f362-9098-4f9f-8a36-ebe58aeeaad8`) and proved `KunenZF.reinhardt_critical_seq_measurable` (`4d62b9a8-b014-5fe3-ae0f-1d06c125e797`, sub `12d1f4aa-5870-457b-b99b-ce8b95555fbf`). Next optional Camp 3a extension: `∀ α ≥ λ, ∃ k : V_α ≺ V_α` (local restrictions via reflection).
-2. **Camp 3b (Mohammd 2025 Theorem 2.2 in `ZF(j)`):** Prove that for every regular cardinal `δ > crit(j)` fixed by `j`, no function `g : δ → δ` in `ran(j)` eventually dominates `j ↾ δ`. Clean, self-contained 1-page choiceless theorem building club/fixed-point machinery in `ZF(j)`.
-3. **Camp 3c (Goldberg 2021 Wellordered Collection & Proper Class of Regular Cardinals):** Formalize `arXiv:2106.05916` Theorems 2.20 and 2.24 in `ZF(j)` (proving `reinhardtTheory` implies a proper class of regular cardinals without Choice!).
+2. **Camp 3b (Mohammd 2025 Theorem 2.2 in `ZF(j)`, Proved and verified on Prove2Me):** Proved `KunenZF.reinhardt_no_eventually_dominating_in_range` in pure `ZF(j)` (`Sol_KunenZF_reinhardt_no_eventually_dominating_in_range.lean`, 3,532 lines, zero `sorry`, zero warnings, `ACCEPTED` first try), establishing reusable generic transfinite recursion below regular cardinals (`transfinite_rec_delta` / `transfinite_rec_on_delta`).
+3. **Camp 3c (Goldberg 2021 Wellordered Collection & Proper Class of Regular Cardinals, Next Active Target):** Prove `KunenZF.reinhardt_proper_class_regular` (`arXiv:2106.05916` Theorem 2.20, together with Wellordered Collection Theorem 2.24) in pure `ZF(j)`.
 4. **Camp 3d (Goldberg–Schlutzenberg Periodicity at $V_\alpha$):** Formalize Theorem 1.1 of `arXiv:2006.01103` (for nontrivial elementary $j : V_\alpha \to V_\alpha$ in `ZF`, $j$ is definable over $V_\alpha$ from parameters iff $\alpha$ is odd), extending our Camp 1 Gaifman/Suzuki engine to rank segments.
 5. **Camp 3e (Kunen under weak Choice / Coding Lemma):** Formalize Goldberg's Theorem 4.12 (`arXiv:2006.01084`) or Kunen in `ZF(j) + WO(V_{λ+1})`, isolating the exact weak-Choice threshold where inconsistency kicks in.

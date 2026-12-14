@@ -109,9 +109,13 @@ Always audit every target theorem and all of its imported definitions BEFORE inv
   - `BaireMeasurableSet` of closed singletons in `K` without a `MeasurableSpace K` instance: use `(isClosed_singleton.preimage hf).isOpen_compl.baireMeasurableSet.of_compl` instead of `.measurableSet.baireMeasurableSet`.
   - Calling `r_isPowerset _ (by omega : (1 : ℕ) ≠ 1007) ⟨by omega, by omega⟩` inside `simp only` leaves implicit variable indices as metavariables so `omega` fails (pass explicit `(p := 1) (x := 0)`).
   - Breaking a multi-argument rewrite call across lines inside `simpa [...]` can trigger a Lean parser error when indentation aligns with or falls left of the lemma name (extract `have h0 := ...` and `rw [...]` cleanly instead).
+  - Placing `SafeJ` / `r_*` helper lemmas inside a section with `include hM` silently adds `hM` to their signatures and triggers `linter.unusedSectionVars` (mark them with `omit [setLangJ.Structure M] hM in` or `omit hM in`).
+  - When generalizing `SafeVar` to `BandVar B n := n < B ∨ 1000 ≤ n` for a parameterized formula wrapper (`recF stepF`), any assignment-agreement hypothesis passed to `realize_congr_freeVar` must cover `∀ r, BandVar B r → v r = vP r`, not just `r < B`, because embedded library subformulas bind variables `≥ 1000`.
+  - Using `rcases ... with h | rfl` or `subst hβeq` when an equality has a fresh variable on the left (`ξ = η` or `β = γ`) replaces the outer variable (`η` or `γ`) instead of the inner one (use `rcases ... with h | heq; rw [heq] at ...` instead).
 
 ### L4. Disk space, secret hygiene, and Prove2Me verification queue
 - **Pitfalls:**
   - Root `/` is ~95% full, so ALL Lean caches, papers, and repos MUST stay under `/hdd/prove2me` (13 TB free). Never touch `/hdd/pvnp`.
-  - NEVER commit `credentials.json`, API keys, `p2m-env`, `.lake/`, or copyrighted PDFs into this public Git repository.
+  - NEVER commit `credentials.json`, API keys, `p2m-env`, `.lake/`, or copyrighted PDFs into this public Git repository, and never leak private mission IDs, private share links, or anonymous URLs into public notes.
+  - Every Prove2Me solution file MUST declare `theorem solution` at top level (never wrapped in `namespace KunenZF`), even when the target theorem lives inside a namespace.
   - Prove2Me's verification queue can take 10–25 minutes in `PENDING` before transitioning to `SKETCH_ACCEPTED` / `ACCEPTED`. Never resubmit a queued `submission_id`, and always poll the existing submission until terminal status.
