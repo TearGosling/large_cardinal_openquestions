@@ -87,6 +87,11 @@ Always audit every target theorem and all of its imported definitions BEFORE inv
 - **Root cause:** `Ordinal.{u}` lives in `Type (u + 1)`, so `Set.Iio c.ord : Type (u + 1)` does not share the universe `u` of `κ : Type u`.
 - **Fix:** Use `Cardinal.exists_ord_eq κ` and `linearOrderOfSTO` to equip `κ : Type u` directly with an initial-ordinal well-ordering in the same universe `u`, and use `Ordinal.card_typein` to prove `#(Set.Iio α) < #κ`.
 
+### P3. Countable Choice trap when constructing $\eta \rightharpoonup \eta \times \eta$ without Hessenberg's theorem
+- **What went wrong:** In proving Goldberg (2021) Corollary 2.16 without Choice, a naive $\omega$-recursion choosing an arbitrary surjection $g_n : (\beta_{n+1} \setminus \beta_n) \rightharpoonup \beta_n \times \beta_n$ at each step $n \in \omega$ cannot collect $\langle g_n \mid n \in \omega \rangle$ into a single set in pure $\mathrm{ZF}$ without Countable Choice.
+- **Root cause:** `ax_collJ` only supplies a superset containing witnesses, and without a canonical functional specification selecting a unique $g_n$ for each $n$, taking $\bigcup_{n \in \omega} g_n$ loses single-valuedness across distinct witnesses for the same $n$.
+- **Fix:** Make every step 100% canonical (`CanonStep e0 one β β' g`) by collapsing $A_\beta = (\{0\} \times \beta) \cup (\{1\} \times (\beta \times \beta))$ under explicit lexicographic order via `pwo_rank_collapse` and `rankFun_uniq`. Since $(\beta', g)$ is provably unique (`canonStep_uniq`), `ax_collJ` + `ax_sepJ` + `ax_union` glue the canonical bijections over pairwise disjoint intervals $[\beta_n, \beta_{n+1})$ with zero Choice.
+
 ---
 
 ## 4. Lean 4 / Mathlib (`0df444a36`) & Workflow Pitfalls
@@ -112,6 +117,9 @@ Always audit every target theorem and all of its imported definitions BEFORE inv
   - Placing `SafeJ` / `r_*` helper lemmas inside a section with `include hM` silently adds `hM` to their signatures and triggers `linter.unusedSectionVars` (mark them with `omit [setLangJ.Structure M] hM in` or `omit hM in`).
   - When generalizing `SafeVar` to `BandVar B n := n < B ∨ 1000 ≤ n` for a parameterized formula wrapper (`recF stepF`), any assignment-agreement hypothesis passed to `realize_congr_freeVar` must cover `∀ r, BandVar B r → v r = vP r`, not just `r < B`, because embedded library subformulas bind variables `≥ 1000`.
   - Using `rcases ... with h | rfl` or `subst hβeq` when an equality has a fresh variable on the left (`ξ = η` or `β = γ`) replaces the outer variable (`η` or `γ`) instead of the inner one (use `rcases ... with h | heq; rw [heq] at ...` instead).
+  - Stacking multiple complex local `let` formula definitions and large `simp [and_assoc]` calls inside a single 1,000+ line lemma causes `whnf` heartbeat timeouts (`200000`). Promote complex helper formulas (`isASpecF`, `isESpecF`, `canonStepF`, `isDxSpecF`, `isWxSpecF`) to top-level `private noncomputable def`s with standalone `BandJ`/`SafeJ` and realization lemmas using explicit `Function.update_of_ne` lists.
+  - When pushing a `Function.update`-built assignment `env` across `ax_elem`, `(jApp ∘ env) k` simplifies via `Function.comp_apply` (not `Function.comp`) once outer `Function.update`s are stripped.
+  - When filtering a `ax_collJ` superset via `ax_sepJ` using an extra parameter variable (e.g. `250 ↦ w` or `250 ↦ θ`), prove a tight `BandJ B φ` (`B ≤ 250`) rather than only `SafeJ φ` (`BandJ 500`) so `bandJ_not_mem` immediately yields `(250 : ℕ) ∉ φ.freeVarFinset`.
 
 ### L4. Disk space, secret hygiene, and Prove2Me verification queue
 - **Pitfalls:**
