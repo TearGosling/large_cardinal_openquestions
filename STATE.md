@@ -2,7 +2,7 @@
 
 Living progress report for our open-problem program, plus the complete registry of machine-checked Lean 4 theorems and Prove2Me submissions (`teargosling`, 16/16 first-try `ACCEPTED`, `trust: 16`).
 
-Last updated: 2026-12-15.
+Last updated: 2026-12-16.
 
 ---
 
@@ -120,6 +120,8 @@ Every theorem below holds in pure `ZF(j)` (no Choice, no DC) and builds verified
 2. **Camp 3b (Mohammd 2025 Theorem 2.2 in `ZF(j)`, Proved and verified on Prove2Me):** Proved `KunenZF.reinhardt_no_eventually_dominating_in_range` in pure `ZF(j)` (`Sol_KunenZF_reinhardt_no_eventually_dominating_in_range.lean`, 3,532 lines, zero `sorry`, zero warnings, `ACCEPTED` first try), establishing reusable generic transfinite recursion below regular cardinals (`transfinite_rec_delta` / `transfinite_rec_on_delta`).
 3. **Camp 3c (Goldberg 2021 Proper Class of Regular Cardinals in `ZF(j)`, Proved and verified on Prove2Me):** Proved `KunenZF.reinhardt_proper_class_regular` (`arXiv:2106.05916` Theorem 2.20) in pure `ZF(j)` (`Sol_KunenZF_reinhardt_proper_class_regular.lean`, 7,210 lines, zero internal `sorry`, zero warnings, `ACCEPTED` first try), adding reusable pure-`ZF` machinery for prewellorder rank collapse, `θ(X)`, cofinality regularity, Hessenberg-free `η ⇀ η × η`, and Goldberg's Lemma 2.4 / derived fine filters.
 4. **Camp 3d (Tractable satisfaction-free pure-`ZF(j)` targets):**
-   - Mohammd (2025) Theorem 3.10 generalized to $X \subseteq {}^{\delta}\delta$ (zero internal satisfaction `Sat(V_δ, φ)`, short corollary of Camp 3b Theorem 2.2).
-   - Goldberg (2021) Wellordered Collection Lemma (Corollary 2.22 / Theorem 2.24) and club-filter completeness (Theorem 3.3), directly extending Camp 3c's `IsGoodEmb` engine without `Sat(V_ν, φ)`.
+   - **Goldberg (2021b, `arXiv:2107.13119`) Lemma 2.1:** 18-line pure-`ZF(j)` proof (zero `Sat`, zero `IsGoodEmb`, zero DC) that for all sufficiently large cardinals $\nu$ and all ordinals $\alpha$, the set $\beta_\nu(\alpha)$ of $\nu$-complete ultrafilters on $\alpha$ can be well-ordered.
+   - **Mohammd (2025, `arXiv:2505.00637`) Theorem 3.10 for $X \subseteq {}^{\delta}\delta$:** zero internal satisfaction `Sat(V_δ, φ)`, short corollary of Camp 3b Theorem 2.2.
+   - **Schlutzenberg (2020a, `arXiv:2002.01215`) $\omega$-th iterate $N_\omega(\beta)$ package:** satisfaction-free construction of $N_\omega(\beta)$ via set recursion ($f_{n+1} = \bigcup_{\gamma < \beta} f_n(f_n \upharpoonright V_\gamma)$), `ax_elem`, and `strictWF_collapse`, unlocking Lemma 3.3 at $\alpha = \omega$, $j(N_\omega(\beta)) = N_\omega(\beta)$, Lemma 3.4 ($N_\omega$-Berkeley), Theorem 3.7(5)–(7) ($(\lambda^+)^{N_\omega} < \lambda^+$), and Theorem 3.19(2a)–(2b) ($i_{0\omega} \upharpoonright \lambda \notin N_\omega$ and $j \upharpoonright \lambda \notin N_\omega$), plus Schlutzenberg (`2005.11111`) Lemma 1.3 as a short warm-up.
+   - **Goldberg (2021a, `arXiv:2106.05916`) Wellordered Collection (Corollary 2.22 / Theorem 2.24) and club-filter completeness (Theorem 3.3):** directly extending Camp 3c's `IsGoodEmb` engine without `Sat(V_ν, φ)`.
 5. **Camp 3e (Crossing the $\Sigma_1$-$V_{\lambda+3}$ barrier in `ZF`):** Formalize Goldberg–Schlutzenberg (`arXiv:2006.01103`) Theorem 1.1 (even/odd definability periodicity and canonical extension) followed by Goldberg (`arXiv:2006.01084`) Theorem 3.32 (no surjection sequence $\langle f_\alpha : V_{\epsilon+1} \twoheadrightarrow \alpha \mid \alpha < \theta_{\epsilon+2} \rangle$ under $\Sigma_1$-$V_{\epsilon+3}$, proved directly via $\omega$-club intersection with zero forcing and zero `HOD`). Defer `Sat(V_δ, φ)`-dependent targets (Mohammd Theorems 3.8 and 4.10) until a shared internal satisfaction layer is built.
