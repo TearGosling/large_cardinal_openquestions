@@ -6,7 +6,7 @@ Record of every verified proof architecture we have executed in Lean 4, followed
 
 ## Part 1: Verified Lean 4 Engineering Patterns
 
-These patterns have been battle-tested across 31,800+ lines of first-order set-theory proofs in `Mathlib.ModelTheory.Semantics`:
+These patterns have been battle-tested across 35,200+ lines of first-order set-theory proofs in `Mathlib.ModelTheory.Semantics`:
 
 ### 1.1 Disjoint Variable-Band Discipline (`SafeVar` / `Safe`)
 - **Problem:** In `SFormula` (`setLang.BoundedFormula ℕ 0`), free and bound variables share `ℕ`. Combining formulas from `Def_CH_SetTheoryLanguage` (bound variables `1000..1021`), `Def_KunenZF_language` (`1040..1042`), and custom helper formulas risks accidental variable capture during `relabel` or `subst`.
@@ -74,6 +74,12 @@ These patterns have been battle-tested across 31,800+ lines of first-order set-t
   3. **Pure-`{∈}` transfinite recursion `IsDeltaSeqZ` with `κ + 2 < j(κ)`:** Under the contradiction assumption that every cardinal `ν` has some non-well-orderable `β_ν(α)`, define `δ_0 = ∅`, `δ_{ξ+1}` = least ordinal `α > ℵ(β(δ_ξ))` with `β_{δ_ξ}(α)` non-well-orderable, and suprema at limits. Elementarity (`j_deltaSeq`) gives `j(δ_κ) = δ_{j(κ)}` and `j(δ_{κ+1}) = δ_{j(κ)+1}`, while limitness of `κ = crit(j)` gives `κ + 2 < j(κ)`, fixing Goldberg's minor paper index typo cleanly (`ℵ(β(δ_{κ+1})) < δ_{κ+2} < j(δ_κ)`).
   4. **Derived ultrafilter surjection `β_{δ_κ}(δ_{κ+1}) ⊆ ran(D)`:** Build `D : j(δ_{κ+1}) → β(δ_{κ+1})` (`D(γ) = {A ⊆ δ_{κ+1} | γ ∈ j(A)}`) via `ax_graphJ` + `j_inter` + `j_diff`, collapse `R = ran(D)` via least preimages `invD : R ↪ j(δ_{κ+1})` onto an ordinal `θ < ℵ(β(δ_{κ+1})) < j(δ_κ)`, and apply `j(δ_κ)`-completeness of `j(U)` to the complement fibers `Y_ξ = {γ | D(γ) ≠ g(ξ)}` to force `U = g(ξ) ∈ R` for every `U ∈ β_{δ_κ}(δ_{κ+1})`, contradicting non-well-orderability of `β_{δ_κ}(δ_{κ+1})`.
 
+### 1.10 Pure-`ZF(j)` Nonexistence of $(j, \delta)$-Small Sets (Mohammd 2025 Theorem 3.10)
+- **Method (`Sol_KunenZF_reinhardt_no_j_delta_small.lean`, pure `ZF(j)`, zero Choice, zero DC, zero `Sat`):**
+  1. **Unified statement for both $\mathcal{E}_\delta$ and ${}^{\delta}\delta$:** Because `IsFunZ k δ δ` only constrains pairs `⟨ξ, y⟩ ∈ k` with `ξ ∈ δ`, stating the witness as `∃ k₀, MemZ k₀ (jApp X) ∧ ∀ ξ, MemZ ξ δ → PairInZ k₀ ξ (jApp ξ)` simultaneously covers Mohammd's Definition 3.9 (`X ⊆ ℰ_δ` with `k₀ = j ↾ V_δ`) and function families (`X ⊆ ^δ δ` with `k₀ = j ↾ δ`) without introducing any new definitions or internal satisfaction.
+  2. **Pointwise supremum graph via `ax_sepJ` and `ax_graphJ`:** Given pointwise bounds `γ < δ`, separate `u_ξ = {z ∈ γ | ∃ k ∈ X, ∃ y, PairInZ k ξ y ∧ MemZ z y}` from `γ`, prove `IsOrdZ u_ξ` directly from `y ∈ γ` (which holds even without invoking functionality of `k ∈ X`), obtain `u_ξ ≤ γ < δ` via `ord_le_of_sub`, and glue `ξ ↦ u_ξ` into `f : δ → δ` via `ax_graphJ`.
+  3. **Direct reduction to Camp 3b:** Push both `isFunF` and `domBoundF` across `ax_elem` using `j(δ) = δ` to get `g = j(f) : δ → δ` dominating every `k ∈ j(X)` on `δ`. Evaluating at `k₀ ∈ j(X)` gives `j(β) ≤ g(β)` for every `β < δ`, contradicting Camp 3b `reinhardt_no_eventually_dominating_in_range` directly at `α = κ ∈ δ`.
+
 ---
 
 ## Part 2: Candidate Attack Strategies for Kunen in $\mathrm{ZF}$
@@ -100,8 +106,8 @@ To avoid spinning on known barriers (see `DEAD_ENDS.md`), every proposed attack 
 - **Why it clears $V_{\lambda+2}$:** Uses full class iterations of $(V, j)$ and global amenability of $j$.
 
 ### Strategy Family 4: Eventually Dominating Functions & Root Systems $A(j \upharpoonright V_\delta)$ (Mohammd `2505.00637`)
-- **Idea:** Pure $\mathrm{ZF}(j)$ refutes the existence of any $(j, \delta)$-small set for regular $\delta > \lambda$ (Theorem 3.10, which generalizes verbatim to any $X \subseteq {}^{\delta}\delta$ with $j \upharpoonright \delta \in j(X)$ and pointwise bounded values, needing zero internal satisfaction `Sat(V_δ, φ)`), refutes eventually dominating $g \in \mathrm{ran}(j)$ (Theorem 2.2, proved in Camp 3b), and via choice-free Theorem 5.3 yields $\mathcal{E}_\eta \not\le^* \eta^+$ for singular almost supercompact $\eta > \lambda$ of cofinality $\omega$ fixed by $j$. Sections 3 and 4 also give pure-`ZF(j)` root-closure tools ($A(k)$, Theorems 3.7, 3.8, 4.10, Corollary 4.11).
-- **Audited status:** Trying to salvage Mohammd's AC construction of a $(j, \eta^+)$-small set via Wellordered Collection or ordinal ultrafilters is a verified dead end (logged as `M8` in `DEAD_ENDS.md`). Treat Mohammd's paper as a pure-`ZF(j)` toolkit instead, with satisfaction-free Theorem 3.10 for ${}^{\delta}\delta$ as an immediate Lean 4 corollary of Camp 3b.
+- **Idea:** Pure $\mathrm{ZF}(j)$ refutes the existence of any $(j, \delta)$-small set for regular $\delta > \lambda$ (Theorem 3.10, proved in Camp 3d-2 simultaneously for both $\mathcal{E}_\delta$ and ${}^{\delta}\delta$ with zero internal satisfaction `Sat(V_δ, φ)`), refutes eventually dominating $g \in \mathrm{ran}(j)$ (Theorem 2.2, proved in Camp 3b), and via choice-free Theorem 5.3 yields $\mathcal{E}_\eta \not\le^* \eta^+$ for singular almost supercompact $\eta > \lambda$ of cofinality $\omega$ fixed by $j$. Sections 3 and 4 also give pure-`ZF(j)` root-closure tools ($A(k)$, Theorems 3.7, 3.8, 4.10, Corollary 4.11).
+- **Audited status:** Trying to salvage Mohammd's AC construction of a $(j, \eta^+)$-small set via Wellordered Collection or ordinal ultrafilters is a verified dead end (logged as `M8` in `DEAD_ENDS.md`). Treat Mohammd's paper as a pure-`ZF(j)` toolkit instead (with Theorems 2.2 and 3.10 now both verified in Lean 4).
 - **Why it clears $V_{\lambda+2}$:** Works at regular cardinals $\delta > \lambda$ and uses global root closures $A(j \upharpoonright V_\delta)$.
 
 ### Strategy Family 5: The HOD Conjecture / Cover Exacting Bridge (Woodin, Aguilera–Bagaria–Lücke `2411.11568`, Goldberg–Blue `CoverExact.pdf`)
