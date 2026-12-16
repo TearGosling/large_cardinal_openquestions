@@ -132,6 +132,23 @@ Key symbols on any `[setLangJ.Structure M]`:
 
 ---
 
+## 5b. Ultrafilters, `ν`-Complete Ultrafilter Spaces `β_ν(X)`, and Well-Orderability (`KunenZF_ultrafilter`)
+
+- **File:** `lean/Definitions/Def_KunenZF_ultrafilter.lean` (69 lines)
+- **Status:** Compiled locally and mirrored in `lean/Definitions/` (ready for Prove2Me publishing once API key is refreshed)
+- **Namespace:** `KunenZF`
+
+Key symbols on any `[ContinuumHypothesis.setLang.Structure M]`:
+- `IsUltrafilterZ U X`: `U` is a proper ultrafilter on `X` in `M` (`∀ A ∈ U, A ⊆ X`, `∅ ∉ U`, `X ∈ U`, upward closure in `𝒫(X)`, binary intersection closure, and ultraness `A ∈ U ∨ (X \ A) ∈ U`).
+- `IsCompleteUfZ U ν X`: `IsOrdZ ν`, `IsUltrafilterZ U X`, and every `γ`-indexed family `F : γ → U` with `γ ∈ ν` has its intersection inside `U`.
+- `IsBetaZ B X`: `∀ U, U ∈ B ↔ IsUltrafilterZ U X` (the set `β(X)` of all proper ultrafilters on `X`).
+- `IsBetaCompleteZ B ν X`: `IsOrdZ ν ∧ ∀ U, U ∈ B ↔ IsCompleteUfZ U ν X` (the set `β_ν(X)` of all `ν`-complete ultrafilters on `X`).
+- `IsWellOrderableZ X`: `∃ α, IsOrdZ α ∧ InjectsZ X α` (equivalent in `ZF` to carrying a well-ordering relation or bijecting with an ordinal).
+
+**Faithfulness check:** Matches Goldberg (`arXiv:2107.13119`, Section 2, and `arXiv:2106.05916`) verbatim. Note that `IsUltrafilterZ U ∅` is false (so `β(∅) = β_ν(∅) = ∅`), and explicit binary-intersection closure ensures `IsCompleteUfZ U ν X` implies `IsUltrafilterZ U X` uniformly for all ordinals `ν`.
+
+---
+
 ## 6. Frozen Mathematical Conventions for Camp 3b+ (`ZF(j)` Choiceless Work)
 
 Before formalizing further Camp 3 definitions, we fix the remaining conventions we will use inside `M ⊨ reinhardtTheory` (`[Nonempty M]`):
