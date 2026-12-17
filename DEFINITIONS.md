@@ -168,6 +168,23 @@ Key symbols on any `[ContinuumHypothesis.setLang.Structure M]`:
 
 ---
 
+## 5d. Quine-Rosser Flat Pairing, Even Ordinals, and Lindenbaum Numbers (`KunenZF_periodicity`)
+
+- **File:** `lean/Definitions/Def_KunenZF_periodicity.lean` (77 lines)
+- **Status:** Compiled locally, published on Prove2Me, and mirrored in `lean/Definitions/`
+- **Namespace:** `KunenZF`
+
+Key symbols on any `[ContinuumHypothesis.setLang.Structure M]`:
+- `IsFinOrdZ n`: `n` is an ordinal such that every `m ≤ n` is either empty or a successor (provably equivalent in `ZF` to `MemZ n w` for the von Neumann `ω`, yielding `j(ω) = ω` without `isOmegaF`).
+- `IsQRShiftZ a b`, `IsQRF0Z x y`, `IsQRF1Z x y`, `IsFlatPairZ p x y`: the Quine-Rosser shift map `s(n) = n + 1` on finite ordinals and `s(a) = a` otherwise, disjoint tags `f₀(x) = s[x]` and `f₁(x) = s[x] ∪ {∅}`, and flat ordered pair `⌈x, y⌉ = f₀[x] ∪ f₁[y]` (Goldberg-Schlutzenberg `arXiv:2006.01103`, Definition 3.4), a parameter-free bijection `V_α × V_α → V_α` for every infinite ordinal `α ≥ ω`.
+- `InFlatSecZ a x y`, `IsFlatSecZ a x s`, `InFlatFamZ a b c`: flat sections `(a)_x = {y | ⌈x, y⌉ ∈ a}` and coded families `(a | b) = {(a)_x | x ∈ b}` (Goldberg-Schlutzenberg `arXiv:2006.01103`, Definition 3.5).
+- `IsEvenOrdZ ε`: `ε = η + 2n` for a limit or empty ordinal `η` and finite ordinal `n`, witnessed by a single-valued stepping function `h` on `{k | k ≤ n}` with `h(0) = η`, `h(k + 1) = h(k) + 2`, and `h(n) = ε`.
+- `IsPartSurjZ q X β` and `IsThetaZ t X`: partial surjections `q : X ⇀ β` and the Lindenbaum number `Θ(X)` (the least ordinal admitting no partial surjection from `X`, writing `θ_{α + 1} = Θ(V_α)` as in Goldberg `arXiv:2006.01084`, Definition 2.9).
+
+**Faithfulness check:** Every predicate is purely semantic over `{∈}` with zero Choice and zero internal satisfaction, and `IsEvenOrdZ` enforces single-valuedness of `h` on `k ≤ n` so no stray graph pairs can pollute even-ordinal induction.
+
+---
+
 ## 6. Frozen Mathematical Conventions for Camp 3b+ (`ZF(j)` Choiceless Work)
 
 Before formalizing further Camp 3 definitions, we fix the remaining conventions we will use inside `M ⊨ reinhardtTheory` (`[Nonempty M]`):
