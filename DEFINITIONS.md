@@ -135,7 +135,7 @@ Key symbols on any `[setLangJ.Structure M]`:
 ## 5b. Ultrafilters, `ν`-Complete Ultrafilter Spaces `β_ν(X)`, and Well-Orderability (`KunenZF_ultrafilter`)
 
 - **File:** `lean/Definitions/Def_KunenZF_ultrafilter.lean` (69 lines)
-- **Status:** Compiled locally and mirrored in `lean/Definitions/` (ready for Prove2Me publishing once API key is refreshed)
+- **Status:** Compiled locally, published privately on Prove2Me, and mirrored in `lean/Definitions/`
 - **Namespace:** `KunenZF`
 
 Key symbols on any `[ContinuumHypothesis.setLang.Structure M]`:
@@ -146,6 +146,25 @@ Key symbols on any `[ContinuumHypothesis.setLang.Structure M]`:
 - `IsWellOrderableZ X`: `∃ α, IsOrdZ α ∧ InjectsZ X α` (equivalent in `ZF` to carrying a well-ordering relation or bijecting with an ordinal).
 
 **Faithfulness check:** Matches Goldberg (`arXiv:2107.13119`, Section 2, and `arXiv:2106.05916`) verbatim. Note that `IsUltrafilterZ U ∅` is false (so `β(∅) = β_ν(∅) = ∅`), and explicit binary-intersection closure ensures `IsCompleteUfZ U ν X` implies `IsUltrafilterZ U X` uniformly for all ordinals `ν`.
+
+---
+
+## 5c. Linear Iterates at Stage `ω` and Relativized Hartogs Numbers (`KunenZF_iterates`)
+
+- **File:** `lean/Definitions/Def_KunenZF_iterates.lean` (94 lines)
+- **Status:** Compiled locally, published privately on Prove2Me, and mirrored in `lean/Definitions/`
+- **Namespace:** `KunenZF`
+
+Key symbols on any `[ContinuumHypothesis.setLang.Structure M]`:
+- `IsLimOrdZ η`: `η` is a nonempty ordinal closed under von Neumann successors.
+- `IsGraphFunZ f A B`: `IsFunZ f A B` and every member of `f` is a Kuratowski ordered pair `⟨a, b⟩` with `a ∈ A` and `b ∈ B`.
+- `IsMemHomZ h A B`: `IsGraphFunZ h A B` and `h` preserves both membership and equality on `A` (`x ∈ y ↔ h(x) ∈ h(y)` and `x = y ↔ h(x) = h(y)`).
+- `IsLiftAppZ f A B s β`: $B = f^+(A) = \bigcup_{\gamma < \beta} f(A \cap V_\gamma)$ relative to the cumulative hierarchy sequence `s` up to `β` (Schlutzenberg `arXiv:2005.11111`, Definition 1.2).
+- `IsIterSeqZ w F f₀ v s β`: `F = ⟨f_n | n ∈ w⟩` is the `ω`-sequence of exact graph functions `v → v` on `v = V_β` with `f_0 = f₀` and `f_{n+1} = f_n^+(f_n)` (`IsLiftAppZ fn fn fnext s β`).
+- `IsOmegaIterateZ w F v N I jw`: canonical transitive collapse of the `ω`-th direct limit of `⟨v, F⟩` (`IsTransZ N`, direct-limit `∈`-embeddings `I = ⟨i_{m, ω} : v → N | m ∈ w⟩` covering `N`, compatibility `i_{m+1, ω}(f_m(x)) = i_{m, ω}(x)`, and shift embedding `jw : N → N` satisfying `jw(i_{m, ω}(x)) = i_{m, ω}(f_m(x))`, matching Schlutzenberg `arXiv:2002.01215`, Definition 3.2 and Lemma 3.3 at `α = ω`).
+- `IsRelHartogsZ μ lam N`: `μ ∈ N` is an ordinal with no injection `μ ↪ lam` inside `N`, while every `γ ∈ μ` injects into `lam` via some `h ∈ N` (`μ = (lam⁺)^N`).
+
+**Faithfulness check:** Purely semantic `{∈}`-predicates requiring zero Choice and zero internal satisfaction. Because `IsOmegaIterateZ` states direct-limit compatibility and shift commutation directly via `IsMemHomZ` and `PairInZ`, the canonical transitive collapse `(N_ω(β), I, j_ω)` is unique by extensionality of transitive collapses (`trans_iso_eq`), which makes `j`-invariance (`j(N) = N`, `j(j_ω) = j_ω`, `j(i_m) = i_{m+1}`) a direct consequence of elementarity.
 
 ---
 
