@@ -1,14 +1,21 @@
 import Lake
 open Lake DSL
 
-package «prove2me» where
+package «large_cardinal_openquestions» where
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @
   "0df444a360eaa60ab8c11dca51a86af692955474"
 
+@[default_target]
 lean_lib «Definitions» where
+  globs := #[.submodules `Definitions]
+
+@[default_target]
 lean_lib «Theorems» where
+  globs := #[.submodules `Theorems]
+
 @[default_target]
 lean_lib «Solutions» where
+  globs := #[.submodules `Solutions]

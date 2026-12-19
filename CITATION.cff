@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use or build on these Lean 4 formalizations or research notes, please cite this software archive."
+title: "Large Cardinal Open Questions: Machine-Checked Choiceless Set Theory in Pure ZF(j)"
+type: software
+authors:
+  - given-names: "Tear"
+    family-names: "Gosling"
+repository-code: "https://github.com/TearGosling/large_cardinal_openquestions"
+url: "https://github.com/TearGosling/large_cardinal_openquestions"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-19"
+abstract: >-
+  A machine-checked Lean 4 formalization library and open research notebook
+  for choiceless large-cardinal structure theory in pure first-order ZF(j)
+  with a nontrivial elementary embedding j : V -> V (a Reinhardt cardinal),
+  built on Mathlib.ModelTheory.Semantics with zero Axiom of Choice, zero
+  Dependent Choice, and zero internal satisfaction predicate. Covers Gaifman's
+  Lemma, Suzuki's theorem, Ulam's stationary splitting and ZFC Kunen
+  inconsistency, Erdős-Hajnal omega-Jónsson functions, critical sequences and
+  normal measures, Mohammd's dominance and (j, delta)-smallness theorems,
+  Goldberg's proper class of regular cardinals, well-orderability of
+  nu-complete ultrafilter spaces, Wellordered Collection, club-filter
+  completeness, Schlutzenberg's finite iterates and omega-th direct-limit
+  collapse N_omega(beta), Goldberg-Schlutzenberg even-odd periodicity, and
+  Goldberg's Theorem 3.32 crossing the Sigma_1-V_{lambda+3} barrier. The Lean 4
+  formalizations, verification tooling, and companion report were primarily
+  authored by AI coding agents under Tear Gosling's direction and supervision,
+  with soundness checked independently by the Lean 4 kernel.
+keywords:
+  - lean4
+  - formal-verification
+  - set-theory
+  - large-cardinals
+  - reinhardt-cardinals
+  - kunen-inconsistency
+  - choiceless-set-theory
