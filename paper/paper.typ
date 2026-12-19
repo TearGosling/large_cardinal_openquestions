@@ -96,8 +96,10 @@
   #text(size: 11pt)[Tear Gosling]
 
   #v(0.3em)
-  #text(size: 9pt, fill: luma(75))[
+  #set par(justify: false, leading: 0.5em)
+  #text(size: 8.6pt, fill: luma(75))[
     Artifact release `v0.1.0` · December 19, 2026\
+    Software DOI: #link("https://doi.org/10.5281/zenodo.25428410")[`10.5281/zenodo.25428410`] · Paper DOI: #link("https://doi.org/10.5281/zenodo.25428454")[`10.5281/zenodo.25428454`]\
     #link("https://github.com/TearGosling/large_cardinal_openquestions")[`https://github.com/TearGosling/large_cardinal_openquestions`]
   ]
 ]
@@ -134,7 +136,7 @@ This report and its accompanying Lean 4 archive (`v0.1.0`) do #emph[not] resolve
 
 = First-Order Architecture and Faithfulness Audits
 
-All set-theoretic objects live inside an arbitrary Lean type `M : Type u` equipped with a first-order structure for the pure membership language `setLang` or the expanded language `setLangJ` (`Definitions/Def_CH_SetTheoryLanguage.lean`, `Definitions/Def_KunenZF_language.lean`, `Definitions/Def_KunenZF_theory.lean`). Rather than working inside Lean's meta-level `Set` hierarchy, we formalize set theory semantically on first-order models `M ⊨ reinhardtTheory`. Because `M` can be nonstandard (externally ill-founded), every transfinite recursion, rank argument, and Mostowski collapse must be internalized inside `M` using Separation, Collection, and Foundation.
+All set-theoretic objects live inside an arbitrary Lean type `M : Type u` equipped with a first-order structure for the pure membership language `setLang` or the expanded language `setLangJ` (`Definitions/Def_CH_SetTheoryLanguage.lean`, `Definitions/Def_CH_ZFC.lean`, `Definitions/Def_KunenZF_language.lean`, `Definitions/Def_KunenZF_theory.lean`, ported from Prove2Me and bundled self-contained inside `lean/Definitions/`). Rather than working inside Lean's meta-level `Set` hierarchy, we formalize set theory semantically on first-order models `M ⊨ reinhardtTheory`. Because `M` can be nonstandard (externally ill-founded), every transfinite recursion, rank argument, and Mostowski collapse must be internalized inside `M` using Separation, Collection, and Foundation.
 
 == Theories and the `[Nonempty M]` Guard
 

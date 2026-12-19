@@ -1,5 +1,8 @@
 # Large Cardinal Open Questions
 
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25428410.svg)](https://doi.org/10.5281/zenodo.25428410)
+[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25428454.svg)](https://doi.org/10.5281/zenodo.25428454)
+
 An open Lean 4 formalization archive and research notebook focused on choiceless large-cardinal structure theory in pure first-order $\mathrm{ZF}(j)$, connected to [Prove2Me](https://prove2.me) (account `teargosling`).
 
 The long-term motivating question is the Kunen inconsistency in $\mathrm{ZF}$ without Choice, which remains open (since 1971): does pure $\mathrm{ZF}(j)$ refute the existence of a nontrivial elementary embedding $j : V \to V$ (a Reinhardt cardinal)? Rather than assuming Choice, Dependent Choice, or an internal Gödel satisfaction predicate $\mathrm{Sat}(V_\nu, \varphi)$, this library formalizes the major known choiceless structural consequences of a Reinhardt embedding directly inside arbitrary nonempty first-order models `M ⊨ KunenZF.reinhardtTheory` over `Mathlib.ModelTheory.Semantics`, advancing from Base Camp 0 all the way across the $\Sigma_1$-$V_{\lambda+3}$ barrier past Schlutzenberg's $L(V_{\lambda+1})[j]$.
@@ -62,8 +65,31 @@ python3 scripts/verify_all.py
 
 ## Authorship and AI-Agent Disclosure
 
-All mathematical theorems formalized here are known results by their cited authors. The Lean 4 formalizations, definition modules, verification scripts, research notes, and companion report were primarily authored and iterated by AI coding agents working under Tear Gosling's direction, problem selection, review, and supervision. Tear Gosling maintains this repository without claiming manual authorship of the proof scripts. Soundness does not rely on trust in the agents or the maintainer, as every proof is independently verified by the Lean 4 kernel (`scripts/verify_all.py`).
+All mathematical theorems formalized here are known results by their cited authors. The four foundational language and theory modules (`Def_CH_SetTheoryLanguage`, `Def_CH_ZFC`, `Def_KunenZF_language`, `Def_KunenZF_theory`) originated from [Prove2Me](https://prove2.me) and are bundled self-contained inside `lean/Definitions/` alongside the six higher-level definition modules authored for this project so the repository compiles standalone. The Lean 4 formalizations, added definition modules, verification scripts, research notes, and companion report were primarily authored and iterated by AI coding agents working under Tear Gosling's direction, problem selection, review, and supervision. Tear Gosling maintains this repository without claiming manual authorship of the proof scripts. Soundness does not rely on trust in the agents or the maintainer, as every proof is independently verified by the Lean 4 kernel (`scripts/verify_all.py`).
 
 ## Citation and Archiving
 
-Tagged GitHub releases (`v0.1.0`, ...) are configured for archival via Zenodo with a persistent Software DOI, accompanied by a companion formalization report. See [CITATION.cff](CITATION.cff) for BibTeX and CFF metadata.
+- Software Archive (`v0.1.0`): [10.5281/zenodo.25428410](https://doi.org/10.5281/zenodo.25428410)
+- Companion Formalization Report (all versions): [10.5281/zenodo.25428454](https://doi.org/10.5281/zenodo.25428454) (version `v1`: [10.5281/zenodo.25428455](https://doi.org/10.5281/zenodo.25428455))
+
+See [CITATION.cff](CITATION.cff) for machine-readable citation metadata, or cite directly via BibTeX:
+
+```bibtex
+@software{gosling2026largecardinals_code,
+  author  = {Gosling, Tear},
+  title   = {Large Cardinal Open Questions: Machine-Checked Choiceless Set Theory in Pure ZF(j)},
+  version = {0.1.0},
+  year    = {2026},
+  doi     = {10.5281/zenodo.25428410},
+  url     = {https://doi.org/10.5281/zenodo.25428410}
+}
+
+@misc{gosling2026largecardinals_paper,
+  author       = {Gosling, Tear},
+  title        = {Machine-Checked Choiceless Set Theory in Pure ZF(j): Formalizing Reinhardt Structure Theory Across the Sigma\_1-V\_\{lambda+3\} Barrier in Lean 4},
+  year         = {2026},
+  howpublished = {Zenodo Preprint},
+  doi          = {10.5281/zenodo.25428454},
+  url          = {https://doi.org/10.5281/zenodo.25428454}
+}
+```

@@ -7,6 +7,17 @@ authors:
     family-names: "Gosling"
 repository-code: "https://github.com/TearGosling/large_cardinal_openquestions"
 url: "https://github.com/TearGosling/large_cardinal_openquestions"
+doi: "10.5281/zenodo.25428410"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25428410"
+    description: "Zenodo software archive (v0.1.0)"
+  - type: doi
+    value: "10.5281/zenodo.25428454"
+    description: "Companion formalization report on Zenodo (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25428455"
+    description: "Companion formalization report on Zenodo (v1)"
 license: MIT
 version: "0.1.0"
 date-released: "2026-12-19"
