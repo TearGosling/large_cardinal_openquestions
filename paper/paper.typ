@@ -120,7 +120,7 @@
 
 In 1971, Kunen proved that `ZFC` refutes the existence of a nontrivial elementary embedding $j : V -> V$ (a Reinhardt cardinal) @kunen1971. Whether the Axiom of Choice is essential for Kunen's inconsistency remains one of the central open problems in set theory. More precisely, letting $upright(Z F)(j)$ denote first-order `ZF` in the expanded language $\{in, j\}$ with Separation and Collection schemas ranging over all $\{in, j\}$-formulas, together with the schema of elementarity for all pure $\{in\}$-formulas and the axiom asserting $exists x, j(x) != x$, it is unknown whether $upright(Z F)(j)$ is inconsistent @hamkins2012.
 
-Any potential refutation of Reinhardt cardinals in pure `ZF` faces a sharp structural threshold established by Schlutzenberg @schlutzenberg2020c. Assuming `ZF` plus $I_0$ at $lambda$, the inner model $L(V_(lambda+1))[j]$ admits a nontrivial elementary embedding $j : V_(lambda+2) -> V_(lambda+2)$ that extends to a $Sigma_0$-elementary embedding $hat(j) : V_(lambda+3) -> V_(lambda+3)$. Consequently, no argument whose hypotheses already hold in $L(V_(lambda+1))[j]$ can refute a Reinhardt cardinal. Modern choiceless set theory @goldberg2020 @gs2020 @goldberg2021a @goldberg2021b @schlutzenberg2020a @mohammd2025 has therefore focused on mapping the structural consequences of a Reinhardt embedding above $V_(lambda+2)$ and across the $Sigma_1$-$V_(lambda+3)$ barrier.
+Any potential refutation of Reinhardt cardinals in pure `ZF` faces a sharp structural threshold established by Schlutzenberg @schlutzenberg2020c. Assuming `ZF` plus $I_0$ at $lambda$, the inner model $L(V_(lambda+1))[j]$ admits a nontrivial elementary embedding $j : V_(lambda+2) -> V_(lambda+2)$ that extends to a $Sigma_0$-elementary embedding $hat(j) : V_(lambda+3) -> V_(lambda+3)$. Consequently, no argument whose hypotheses already hold in $L(V_(lambda+1))[j]$ can refute a Reinhardt cardinal. Modern choiceless set theory @goldberg2020 @gs2020 @goldberg2021a @goldberg2021b @schlutzenberg2020a @mohammd2025 has focused on mapping the structural consequences of a Reinhardt embedding above $V_(lambda+2)$ and across the $Sigma_1$-$V_(lambda+3)$ barrier.
 
 == Scope, Attribution, and AI-Agent Disclosure
 
@@ -148,7 +148,7 @@ In `Def_CH_SetTheoryLanguage.lean`, formulas `SFormula := setLang.BoundedFormula
 - `{closeJ nontrivFormula}`, where `nontrivFormula` is `exJ 0 (∼(j(0) = 0))`.
 
 #thmbox("Audit Remark", "Empty-Structure Vacuity")[
-  Because `closeJ nontrivFormula` prefixes `Fin (varBoundJ nontrivFormula + 1) = Fin 1` universal quantifiers around `exJ 0 (j(0) ≠ 0)`, any empty type `M = PEmpty` vacuously satisfies `M ⊨ reinhardtTheory` (every function `Fin 1 → PEmpty` triggers vacuous truth of the universal quantifier). Omitting `[Nonempty M]` makes `¬ (M ⊨ reinhardtTheory)` trivially false via `PEmpty`. Every theorem in our library therefore explicitly carries `[Nonempty M]`, matching the mathematically intended open statement:
+  Because `closeJ nontrivFormula` prefixes #box[`Fin (varBoundJ nontrivFormula + 1)`] `= Fin 1` universal quantifiers around `exJ 0 (j(0) ≠ 0)`, any empty type `M = PEmpty` vacuously satisfies `M ⊨ reinhardtTheory` (every function `Fin 1 → PEmpty` triggers vacuous truth of the universal quantifier). Omitting `[Nonempty M]` makes `¬ (M ⊨ reinhardtTheory)` trivially false via `PEmpty`. Every theorem in our library therefore explicitly carries `[Nonempty M]`, matching the mathematically intended open statement:
   ```lean
   theorem kunen_inconsistency_zf_nonempty {M : Type u}
       [setLangJ.Structure M] [Nonempty M] :
@@ -158,7 +158,7 @@ In `Def_CH_SetTheoryLanguage.lean`, formulas `SFormula := setLang.BoundedFormula
 
 During pre-formalization audits documented in `DEAD_ENDS.md`, we also identified two other subtle formalization bugs in external problem statements that guided our own definition design:
 
-- *Baire-space universally Baire predicate:* Defining $A subset.eq omega^omega$ to be universally Baire via continuous preimages of compact Hausdorff spaces $f : K -> omega^omega$ fails because $omega^omega$ is nowhere compact, allowing Bernstein-type counterexamples under `CH` that refute even Woodin's $Omega$-soundness theorem.
+- *Baire-space universally Baire predicate:* Defining $A subset.eq omega^omega$ to be universally Baire via continuous preimages of compact Hausdorff spaces $f : K -> omega^omega$ fails because $omega^omega$ is nowhere locally compact (every compact subset has empty interior), allowing Bernstein-type counterexamples under `CH` that refute even Woodin's $Omega$-soundness theorem.
 - *Unconstrained rank predicate:* Leaving a `rank` relation unconstrained on non-ordinals in an axiomatic universe class admits vacuous witnesses for Berkeley cardinals.
 
 Every definition module we authored (`Def_KunenZF_godel` through `Def_KunenZF_periodicity`) was audited before any proof began. For example, in `Def_KunenZF_periodicity.lean`, we added an explicit single-valuedness clause on the stepping graph `h` inside `IsEvenOrdZ` so stray pairs `(k, a')` cannot satisfy `IsEvenOrdZ` for odd ordinals.
@@ -168,21 +168,24 @@ Every definition module we authored (`Def_KunenZF_godel` through `Def_KunenZF_pe
 Table 1 summarizes the 10 definition modules in `lean/Definitions/` (989 lines total). All semantic predicates above `Def_KunenZF_theory` are stated directly over `ContinuumHypothesis.setLang.Structure M` (or `setLangJ.Structure M` when referencing `jApp`), requiring zero Choice and zero internal satisfaction.
 
 #figure(
-  table(
-    columns: (auto, auto, 1fr),
-    align: (left, right, left),
-    [*Module* (`lean/Definitions/`)], [*Lines*], [*Core Predicates and Purpose*],
-    [`Def_CH_SetTheoryLanguage`], [122], [`setLang`, `SFormula`, `all`/`ex`, `close`, reserved bound vars `1000..1021`],
-    [`Def_CH_ZFC`], [108], [`ZFAxioms`, `ZF`, `acSentence`, `ZFC`],
-    [`Def_KunenZF_language`], [78], [`setLangJ`, `SFormulaJ`, `incl`, `jTerm`, reserved vars `1040..1042`],
-    [`Def_KunenZF_theory`], [74], [`ZFj`, `ElemSchema`, `reinhardtTheory`, `zfcReinhardtTheory`, `reinhardtDefinableTheory`],
-    [`Def_KunenZF_godel`], [115], [12 Gödel set operations (`IsDblM` through `IsInnerShiftM`) and `IsGodelCofinalEmb`],
-    [`Def_KunenZF_stationary`], [129], [`IsOrdZ`, `IsOmegaZ`, `IsFunZ`, `InjectsZ`, `IsCardZ`, `IsHartogsZ`, `HasCfGtZ`, `IsClubZ`, `IsStatZ`, `IsStatPartitionZ`],
-    [`Def_KunenZF_critical`], [123], [`IsPowZ`, `IsVSeqZ`, `IsVAtZ`, `IsRegularCardZ`, `IsInaccessibleZ`, `IsNormalMeasureZ`, `IsMeasurableZ`, `jApp`, `IsCritPointJ`, `IsCritSeqJ`],
-    [`Def_KunenZF_ultrafilter`], [69], [`IsUltrafilterZ`, `IsCompleteUfZ`, `IsBetaZ`, `IsBetaCompleteZ`, `IsWellOrderableZ`],
-    [`Def_KunenZF_iterates`], [94], [`IsLimOrdZ`, `IsGraphFunZ`, `IsMemHomZ`, `IsLiftAppZ`, `IsIterSeqZ`, `IsOmegaIterateZ`, `IsRelHartogsZ`],
-    [`Def_KunenZF_periodicity`], [77], [`IsFinOrdZ`, Quine-Rosser `IsQRShiftZ`/`IsQRF0Z`/`IsQRF1Z`/`IsFlatPairZ`, `InFlatSecZ`/`IsFlatSecZ`/`InFlatFamZ`, `IsEvenOrdZ`, `IsPartSurjZ`, `IsThetaZ`],
-  ),
+  {
+    show raw: set text(size: 7.8pt)
+    table(
+      columns: (auto, auto, 1fr),
+      align: (left, right, left),
+      [*Module* (`lean/Definitions/`)], [*Lines*], [*Core Predicates and Purpose*],
+      [`Def_CH_SetTheoryLanguage`], [122], [`setLang`, `SFormula`, `all`/`ex`, `close`, reserved bound vars `1000..1021`],
+      [`Def_CH_ZFC`], [108], [`ZFAxioms`, `ZF`, `acSentence`, `ZFC`],
+      [`Def_KunenZF_language`], [78], [`setLangJ`, `SFormulaJ`, `incl`, `jTerm`, reserved vars `1040..1042`],
+      [`Def_KunenZF_theory`], [74], [`ZFj`, `ElemSchema`, `reinhardtTheory`, `zfcReinhardtTheory`, `reinhardtDefinableTheory`],
+      [`Def_KunenZF_godel`], [115], [12 Gödel set operations (`IsDblM` through `IsInnerShiftM`) and `IsGodelCofinalEmb`],
+      [`Def_KunenZF_stationary`], [129], [`IsOrdZ`, `IsOmegaZ`, `IsFunZ`, `InjectsZ`, `IsCardZ`, `IsHartogsZ`, `HasCfGtZ`, `IsClubZ`, `IsStatZ`, `IsStatPartitionZ`],
+      [`Def_KunenZF_critical`], [123], [`IsPowZ`, `IsVSeqZ`, `IsVAtZ`, `IsRegularCardZ`, `IsInaccessibleZ`, `IsNormalMeasureZ`, `IsMeasurableZ`, `jApp`, `IsCritPointJ`, `IsCritSeqJ`],
+      [`Def_KunenZF_ultrafilter`], [69], [`IsUltrafilterZ`, `IsCompleteUfZ`, `IsBetaZ`, `IsBetaCompleteZ`, `IsWellOrderableZ`],
+      [`Def_KunenZF_iterates`], [94], [`IsLimOrdZ`, `IsGraphFunZ`, `IsMemHomZ`, `IsLiftAppZ`, `IsIterSeqZ`, `IsOmegaIterateZ`, `IsRelHartogsZ`],
+      [`Def_KunenZF_periodicity`], [77], [`IsFinOrdZ`, Quine-Rosser `IsQRShiftZ`/`IsQRF0Z`/`IsQRF1Z`/`IsFlatPairZ`, `InFlatSecZ`/`IsFlatSecZ`/`InFlatFamZ`, `IsEvenOrdZ`, `IsPartSurjZ`, `IsThetaZ`],
+    )
+  },
   caption: [Summary of the 10 Lean 4 definition modules in `lean/Definitions/` (989 lines total).],
 )
 
@@ -238,36 +241,36 @@ Table 2 lists all 17 core machine-checked theorems in `lean/`, together with the
       align: (left, left, left, left, left, right),
       [*Stage*], [*Lean Theorem*], [*Primary Source*], [*Theory*], [*Deps*], [*Lines*],
       [Camp 0], [`KunenZF.nontrivial_moves_ordinal_nonempty`], [Kunen (1971) / folklore], [`ZF(j)`], [none], [2,142],
-      [Camp 1], [`KunenZF.gaifman_elem_of_godel_cofinal`], [Gaifman (1974)], [`ZF(j)`], [none], [3,445],
-      [Camp 1], [`KunenZF.suzuki_no_definable_reinhardt_nonempty`], [Suzuki (1999)], [`ZF`], [0, 1a], [3,026],
-      [Camp 2], [`KunenZF.ulam_stationary_split_succ`], [Ulam / Solovay], [`ZFC`], [none], [5,708],
-      [Camp 2], [`LefebvreVariations.kunen_inconsistency_zfc_nonempty`], [Kunen (1971) / Woodin], [`ZFC(j)`], [0, 2a], [2,300],
+      [Camp 1a], [`KunenZF.gaifman_elem_of_godel_cofinal`], [Gaifman (1974)], [`ZF(j)`], [none], [3,445],
+      [Camp 1b], [`KunenZF.suzuki_no_definable_reinhardt_nonempty`], [Suzuki (1999)], [`ZF`], [0, 1a], [3,026],
+      [Camp 2a], [`KunenZF.ulam_stationary_split_succ`], [Ulam / Solovay], [`ZFC`], [none], [5,708],
+      [Camp 2b], [`LefebvreVariations.kunen_inconsistency_zfc_nonempty`], [Kunen (1971) / Woodin], [`ZFC(j)`], [0, 2a], [2,300],
       [Comb.], [`LefebvreVariations.omega_jonsson_function_exists`], [Erdős-Hajnal (1966)], [`ZFC`], [none], [479],
-      [Camp 3a], [`KunenZF.reinhardt_critical_seq_measurable`], [Kanamori (2009); GS (2020)], [`ZF(j)`], [0], [2,840],
+      [Camp 3a], [`KunenZF.reinhardt_critical_seq_measurable`], [Kanamori (2009); GS (2024)], [`ZF(j)`], [0], [2,840],
       [Camp 3b], [`KunenZF.reinhardt_no_eventually_dominating_in_range`], [Mohammd (2025, Thm. 2.2)], [`ZF(j)`], [none], [3,532],
-      [Camp 3c], [`KunenZF.reinhardt_proper_class_regular`], [Goldberg (2021a, Thm. 2.20)], [`ZF(j)`], [3a], [7,210],
-      [Camp 3d-1], [`KunenZF.reinhardt_beta_nu_wellorderable`], [Goldberg (2021b, Lem. 2.1)], [`ZF(j)`], [3a], [3,847],
+      [Camp 3c], [`KunenZF.reinhardt_proper_class_regular`], [Goldberg (2024, Thm. 2.20)], [`ZF(j)`], [3a], [7,210],
+      [Camp 3d-1], [`KunenZF.reinhardt_beta_nu_wellorderable`], [Goldberg (2021, Lem. 2.1)], [`ZF(j)`], [3a], [3,847],
       [Camp 3d-2], [`KunenZF.reinhardt_no_j_delta_small`], [Mohammd (2025, Thm. 3.10)], [`ZF(j)`], [3b], [1,178],
-      [Camp 3d-3a], [`KunenZF.reinhardt_finite_iterates_fix_ordinals`], [Schlutzenberg (2020b, Lem. 1.3)], [`ZF(j)`], [none], [2,928],
-      [Camp 3d-3b], [`KunenZF.reinhardt_omega_iterate_structure`], [Schlutzenberg (2020a, §3)], [`ZF(j)`], [3a], [9,762],
-      [Camp 3d-4a], [`KunenZF.reinhardt_wellordered_collection`], [Goldberg (2021a, Cor. 2.22, Thm. 2.24)], [`ZF(j)`], [3a], [4,933],
-      [Camp 3d-4b], [`KunenZF.reinhardt_club_filter_complete`], [Goldberg (2021a, Thm. 3.3)], [`ZF(j)`], [3a, 3d-4a], [3,661],
-      [Camp 3e-1], [`KunenZF.reinhardt_even_odd_periodicity`], [GS (2020, Thm. 3.10); G (2020, §4)], [`ZF(j)`], [3a], [5,283],
+      [Camp 3d-3a], [`KunenZF.reinhardt_finite_iterates_fix_ordinals`], [Schlutzenberg (2020, Lem. 1.3)], [`ZF(j)`], [none], [2,928],
+      [Camp 3d-3b], [`KunenZF.reinhardt_omega_iterate_structure`], [Schlutzenberg (2022, §3)], [`ZF(j)`], [3a], [9,762],
+      [Camp 3d-4a], [`KunenZF.reinhardt_wellordered_collection`], [Goldberg (2024, Cor. 2.22, Thm. 2.24)], [`ZF(j)`], [3a], [4,933],
+      [Camp 3d-4b], [`KunenZF.reinhardt_club_filter_complete`], [Goldberg (2024, Thm. 3.3)], [`ZF(j)`], [3a, 3d-4a], [3,661],
+      [Camp 3e-1], [`KunenZF.reinhardt_even_odd_periodicity`], [GS (2024, Thm. 3.10); G (2020, §4)], [`ZF(j)`], [3a], [5,283],
       [Camp 3e-2], [`KunenZF.reinhardt_no_surjection_seq_even`], [Goldberg (2020, Thm. 3.32)], [`ZF(j)`], [3a, 3e-1], [6,127],
     )
   },
-  caption: [All 17 core verified theorems in `lean/Solutions/` (68,401 core lines + 44 wrapper lines = 68,445 lines). Dependency labels refer to earlier rows (`0` = Camp 0, `1a` = Gaifman, `2a` = Ulam).],
+  caption: [All 17 core verified theorems in `lean/Solutions/` (68,401 core lines + 44 wrapper lines = 68,445 lines). Dependency labels refer to the Stage column of earlier rows.],
 )
 
 == Classical Foundations (Base Camp 0, Camp 1, Camp 2, and Erdős-Hajnal)
 
 - *Critical point existence (`nontrivial_moves_ordinal_nonempty`):* Proves in pure `ZF(j)` that no nonempty model satisfies `reinhardtTheory ∪ {closeJ fixesOrdinalsFormula}`. Internal rank induction on `V_α` shows that if $j$ fixes every ordinal, then $j(V_alpha) = V_alpha$ and $j(x) = x$ for every $x$, contradicting nontriviality.
 - *Gaifman's Lemma and Suzuki's theorem (`gaifman_elem_of_godel_cofinal`, `suzuki_no_definable_reinhardt_nonempty`):* Formalizes an explicit syntactic inductive type `BForm` for $Delta_0$-formulas, builds finite Gödel truth sets `evalSet` using the 12 Gödel operations, and lifts $Delta_0$-elementarity to full elementarity via alternating Levy classes `Levy n m` @gaifman1974. Suzuki's theorem @suzuki1999 then encodes `IsGodelCofinalEmb` as a single `{∈}`-formula `isGoodEmbF δ`, selects the least ordinal $kappa_0$ moved by any parameter instance of $delta$, and derives a contradiction between $j(kappa_0) = kappa_0$ and $j(kappa_0) > kappa_0$.
-- *Ulam stationary splitting, ZFC Kunen, and Erdős-Hajnal (`ulam_stationary_split_succ`, `kunen_inconsistency_zfc_nonempty`, `omega_jonsson_function_exists`):* Inside `M ⊨ ZFC`, proves Mostowski well-order collapse, Hartogs' theorem, Hessenberg's theorem, and Ulam's stationary partition of $upright(C o f)_omega (lambda^+)$ into $kappa$-many disjoint stationary sets. Woodin's stationary-splitting proof then refutes `zfcReinhardtTheory` by intersecting $j(S)(kappa)$ with the club $C = \{beta in lambda^+ bar.v forall alpha in beta, j(alpha) in beta\}$. Separately, we also formalized Erdős-Hajnal's universe-polymorphic $omega$-Jónsson function theorem @erdoshajnal1966 using finite-difference representatives for $aleph_0$ and descending-chain diagonalization modulo `TailEqv` for uncountable cardinals.
+- *Ulam stationary splitting, ZFC Kunen, and Erdős-Hajnal (`ulam_stationary_split_succ`, `kunen_inconsistency_zfc_nonempty`, `omega_jonsson_function_exists`):* Inside `M ⊨ ZFC`, proves Mostowski well-order collapse, Hartogs' theorem, Hessenberg's theorem, and Ulam's stationary partition of $upright(C o f)_omega (lambda^+)$ into $kappa$-many disjoint stationary sets @kanamori2009. Woodin's stationary-splitting proof @kanamori2009 then refutes `zfcReinhardtTheory` by intersecting $j(S)(kappa)$ with the club $C = \{beta in lambda^+ bar.v forall alpha in beta, j(alpha) in beta\}$. Separately, we also formalized Erdős-Hajnal's universe-polymorphic $omega$-Jónsson function theorem @erdoshajnal1966 using finite-difference representatives for $aleph_0$ and descending-chain diagonalization modulo `TailEqv` for uncountable cardinals.
 
 == Critical Sequence, Normal Measures, and Dominance (Camps 3a, 3b, 3d-2)
 
-- *Critical sequence and normal measures (`reinhardt_critical_seq_measurable`):* In pure `ZF(j)`, establishes $kappa_0 = upright(c r i t)(j) < j(kappa_0)$, pointwise fixation $j harpoon.tr V_(kappa_0) = upright(i d)$ via Foundation on ranks below $kappa_0$, and a unified elementarity pullback (`crit_bound_fun`) simultaneously proving regularity (`HasCfGtZ κ₀ α`) and choiceless strong inaccessibility (`IsInaccessibleZ κ₀`, matching Goldberg-Schlutzenberg @gs2020 and Schlutzenberg @schlutzenberg2020a). Constructs the canonical nonprincipal $kappa_0$-complete normal ultrafilter $U = \{X subset.eq kappa_0 bar.v kappa_0 in j(X)\}$, builds the critical sequence $chevron.l kappa_n bar.v n in omega chevron.r$ with $lambda = union.big_n kappa_n$ fixed by $j$, and transports regularity, strong inaccessibility, and measurability along all $kappa_n$.
+- *Critical sequence and normal measures (`reinhardt_critical_seq_measurable`):* In pure `ZF(j)`, establishes $kappa_0 = upright(c r i t)(j) < j(kappa_0)$, pointwise fixation $j harpoon.tr V_(kappa_0) = upright(i d)$ via Foundation on ranks below $kappa_0$, and a unified elementarity pullback (`crit_bound_fun`) simultaneously proving regularity (`HasCfGtZ κ₀ α`) and choiceless strong inaccessibility (`IsInaccessibleZ κ₀`, matching Kanamori @kanamori2009, Goldberg-Schlutzenberg @gs2020, and Schlutzenberg @schlutzenberg2020a). Constructs the canonical nonprincipal $kappa_0$-complete normal ultrafilter $U = \{X subset.eq kappa_0 bar.v kappa_0 in j(X)\}$, builds the critical sequence $chevron.l kappa_n bar.v n in omega chevron.r$ with $lambda = union.big_n kappa_n$ fixed by $j$, and transports regularity, strong inaccessibility, and measurability along all $kappa_n$.
 - *No eventually dominating functions in `ran(j)`:* Formalizes Mohammd's Theorem 2.2 @mohammd2025 (`reinhardt_no_eventually_dominating_in_range`) via five instantiations of `transfinite_rec_delta` / `transfinite_rec_on_delta` below any $j$-fixed regular cardinal $delta > kappa_0$, building normal sequences $x$ and $y = j(x)$, unbounded common fixed points $D = C_x inter C_y inter C_(j harpoon.tr delta)$, and a continuous enumeration $c : (kappa_0 + 1) -> delta$ whose value $gamma = c(kappa_0)$ contradicts $j(gamma) <= g(gamma) = y(gamma + 1) < y(j(gamma)) = j(gamma)$.
 - *No $(j, delta)$-small sets (`reinhardt_no_j_delta_small`):* Formalizes Mohammd's Theorem 3.10 @mohammd2025 simultaneously for both $cal(E)_delta$ and $""^delta delta$ without internal satisfaction. Separating pointwise suprema $u_xi = union.big \{y bar.v exists k in X, chevron.l xi, y chevron.r in k\} in delta$, gluing $f : delta -> delta$ via `ax_graphJ`, and pushing `isFunF` and `domBoundF` across `ax_elem` yields $g = j(f)$ dominating $j harpoon.tr delta$ at $k_0 in j(X)$, reducing directly to Camp 3b.
 
@@ -321,9 +324,9 @@ python3 scripts/verify_all.py
 
 The standalone verification script `scripts/verify_all.py` enforces four machine-checked invariants across all 10 definition files and all 20 solution files:
 
-1. Zero occurrences of `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `extern`, `maxHeartbeats`, or `native_decide` outside Lean comments in `lean/Definitions/` and `lean/Solutions/`.
+1. Zero occurrences of `sorry`, `admit`, `axiom`, `unsafe`, `partial`, `implemented_by`, `extern`, `maxHeartbeats`, or `native_decide` outside Lean comments in `lean/Definitions/` and `lean/Solutions/`.
 2. Exact definitional signature match (`example : @solution = @<Target> := rfl`) for all 17 core theorem pairs `(Theorems/Thm_*.lean, Solutions/Sol_*.lean)`.
-3. Kernel `#print axioms solution` and `MetaM` breadth-first traversal (`ci.value? (allowOpaque := true)`) confirming that every reachable `sorryAx` declaration is strictly an already-proved theorem stub in the same registry.
+3. Kernel `#print axioms solution` (which also rejects compiler-trust axioms such as `Lean.ofReduceBool` and `Lean.trustCompiler`) and `MetaM` breadth-first traversal (`ci.value? (allowOpaque := true)`) confirming that every reachable `sorryAx` declaration is strictly an already-proved theorem stub in the same registry.
 4. Acyclicity of the resulting 20-node theorem dependency graph, guaranteeing that substituting verified proofs for stubs leaves zero `sorry`s and only Lean's standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 == Open Research Directions Beyond `v0.1.0`

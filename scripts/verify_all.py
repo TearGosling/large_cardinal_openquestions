@@ -136,6 +136,7 @@ FORBIDDEN_TOKENS = [
     "admit",
     "axiom",
     "unsafe",
+    "partial",
     "implemented_by",
     "extern",
     "maxHeartbeats",

@@ -59,7 +59,7 @@ python3 scripts/verify_all.py
 
 `lake build` compiles all 10 definition files, all 18 theorem files, and all 20 solution files with `autoImplicit = false`. `scripts/verify_all.py` then independently confirms that:
 
-1. No file in `lean/Definitions/` or `lean/Solutions/` contains `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `extern`, `maxHeartbeats`, or `native_decide` outside comments.
+1. No file in `lean/Definitions/` or `lean/Solutions/` contains `sorry`, `admit`, `axiom`, `unsafe`, `partial`, `implemented_by`, `extern`, `maxHeartbeats`, or `native_decide` outside comments.
 2. Every core `Solutions/Sol_*.lean` proves the exact type of its corresponding `Theorems/Thm_*.lean` declaration by `rfl`.
 3. Every `sorryAx` declaration reachable from any solution via Lean's `MetaM` environment traversal is strictly one of the already-proved theorem stubs in this repository, and the resulting dependency graph is a strict DAG whose transitive axiom closure is `[propext, Classical.choice, Quot.sound]`.
 
