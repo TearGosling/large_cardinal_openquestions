@@ -92,10 +92,13 @@
     the $Sigma_1$-$V_(lambda + 3)$ Barrier in Lean 4
   ]
 
-  #v(0.75em)
+  #v(0.6em)
   #text(size: 11pt)[Tear Gosling]
 
-  #v(0.3em)
+  #v(0.15em)
+  #text(size: 8.8pt, fill: luma(65))[#link("mailto:teargosling@pygmalion.chat")[`teargosling@pygmalion.chat`]]
+
+  #v(0.25em)
   #set par(justify: false, leading: 0.5em)
   #text(size: 8.6pt, fill: luma(75))[
     Artifact release `v0.1.0` · December 19, 2026\
@@ -104,7 +107,7 @@
   ]
 ]
 
-#v(0.8em)
+#v(0.6em)
 #block(
   width: 100%,
   inset: (x: 16pt, y: 8pt),
