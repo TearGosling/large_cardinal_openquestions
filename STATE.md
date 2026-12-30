@@ -2,7 +2,7 @@
 
 Living progress report for our open-problem program, plus the complete registry of machine-checked Lean 4 theorems and Prove2Me submissions (`teargosling`, 24/24 first-try verified, `trust: 24`).
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-29.
 
 ---
 
@@ -180,3 +180,16 @@ Every theorem below holds in pure `ZF(j)` (no Choice, no DC) and builds verified
    - **Camp 3d-3a & Camp 3d-3b (Proved and verified on Prove2Me, Schlutzenberg `2005.11111` Lemma 1.3 and `2002.01215` $\omega$-th iterate $N_\omega(\beta)$ package):** Proved `KunenZF.reinhardt_finite_iterates_fix_ordinals` (2,928 lines, `ACCEPTED` first try) and `KunenZF.reinhardt_omega_iterate_structure` (9,762 lines, `ACCEPTED` first try, linked to Camp 3a), delivering unbounded $j$-fixed limit ordinals, finite iterates fixing every ordinal below $\beta$, the satisfaction-free direct limit and transitive collapse $N_\omega(\beta)$ with $j(N_\omega) = N_\omega$ and $j(j_\omega) = j_\omega$, Lemma 3.4 eventual fixation, Theorem 3.7(4)--(5) ($N_\omega$-Berkeleyness and $(\lambda^+)^{N_\omega} < \lambda^+$), and Theorem 3.19(2a)--(2b) ($i_{0\omega} \upharpoonright V_\alpha \in N_\omega$ while $i_{0\omega} \upharpoonright \lambda \notin N_\omega$ and $j \upharpoonright \lambda \notin N_\omega$).
    - **Camp 3d-4a & Camp 3d-4b (Proved and verified on Prove2Me, Goldberg 2021a `arXiv:2106.05916` Wellordered Collection Corollary 2.22 / Theorem 2.24 and Club-Filter Completeness Theorem 3.3):** Proved `KunenZF.reinhardt_wellordered_collection` (4,933 lines, `ACCEPTED` first try, linked to Camp 3a) and `KunenZF.reinhardt_club_filter_complete` (3,661 lines, `ACCEPTED` first try, linked to Camp 3a and Camp 3d-4a), completing all of Camp 3d with zero internal satisfaction and zero Choice.
 5. **Camp 3e (Proved and verified on Prove2Me: crossing the $\Sigma_1$-$V_{\lambda+3}$ barrier in `ZF(j)`):** Published `KunenZF_periodicity` and proved both `KunenZF.reinhardt_even_odd_periodicity` (Camp 3e-1, 5,283 lines, Goldberg-Schlutzenberg `arXiv:2006.01103` Theorem 3.10 + Goldberg `arXiv:2006.01084` Corollaries 3.11-3.12, Theorem 3.13, Lemma 4.4, and Theorem 4.2, `ACCEPTED` first try) and `KunenZF.reinhardt_no_surjection_seq_even` (Camp 3e-2, 6,127 lines, Goldberg `arXiv:2006.01084` Theorem 3.32, `ACCEPTED` first try), completing the satisfaction-free formalization groundwork past `L(V_{λ+1})[j]` and opening the direct research phase on the open Kunen-in-ZF question!
+
+---
+
+## 4. Paper-Readiness Tracker (Novel Results Beyond `v0.1.0`)
+
+| Item | Target / Claim | Status | Notes |
+| :--- | :--- | :--- | :--- |
+| **`v0.1.0` Formalization Report** | Lean 4 Camp 0 through Camp 3e artifact and companion paper | **Published** | Software DOI `10.5281/zenodo.25428410`, Paper Concept DOI `10.5281/zenodo.25428454` (v1 `10.5281/zenodo.25428455`). Post-v1 polish and author email are already on `main` for an optional v2 upload. |
+| **Probe A** | $\Sigma_1$-$V_{\lambda+3}$ absorption into Berkeley IMT's $N$ via $\delta$-approximation and Quine–Rosser flat pairing | **Exploratory / Revisitable (Not Paper-Ready Yet)** | Logged in `METHODS.md` (Strategy Family 6) and `DEAD_ENDS.md` (`M10`). The candidate $\mathrm{ZFC}$ axiom survived six refutation audits, yet is neither proved consistent from known large cardinals nor refuted. |
+| **Probe B-1** | Goldberg (`2006.01084`) Question 6.4 (`ZF(j) ⊢ Con(ZFC + I_0)` without `DC`) | **Active Research Target** | Would become **Paper-Ready** upon a complete audited proof, ideally machine-checked in Lean 4. |
+| **Probe B-2** | Goldberg–Blue (`CoverExact.pdf`) Problem 5.1 (Refute homogeneously Berkeley cardinals in pure `ZF`) | **Active Research Target** | Would become **Paper-Ready** upon a complete audited refutation, ideally machine-checked in Lean 4. |
+
+Only genuine, fully audited novel proofs or verified new obstructions are promoted to **Paper-Ready**.
