@@ -73,6 +73,23 @@
   3. **Trying to extract $I_2$ (or even internally $\omega$-iterable $I_3$) from a bare $(W^*, k)$ pair:** A transitive set model $W^* \models \mathrm{ZFC}$ with an external $k : W^* \prec W^*$ amenable on $V_\lambda^{W^*}$ already arises from an $\omega$-iterable $I_3$-embedding at minimal $\lambda$ (Andretta–Dimonte `1712.03877`), where $W^*$ contains no internally $\omega$-iterable $I_3$-cardinal (and hence no $I_2$-cardinal).
 - **Fix / Rule:** Keep $W = \bigcup_m M_m$ defined via the local chain $M_m = V_{\kappa_m}^{V_\lambda[g_m]}$ without identifying $W$ with $V[G]_\lambda$, and do not expect bare $(W^*, k)$ tree reflection to climb past $I_3$.
 
+### M12. Probe B-2 (Homogeneously Berkeley cardinals, CoverExact Problem 5.1): 13 verified obstructions
+- **What fails:**
+  1. **Single-parameter definable $\Phi(X)$ on $[\delta]^\delta$:** Reduces to 2-colorings that $\delta \to (\delta)^\delta_2$ homogenizes directly.
+  2. **Coding a real $r$ into $L[B]$ via Silver indiscernibles $I_\delta$:** Blocked by the Mathias–Prikry barrier on fixed points of $\xi \mapsto \iota_\xi$.
+  3. **Small forcing (even $\mathrm{Add}(\omega, 1)$):** Destroys $\delta \to (\delta)^\delta_2$ by adding non-ground-model subsets inside $[A_0]^\delta$.
+  4. **Kleinberg measurables $\eta_\mu = \operatorname{ot}({}^\delta\delta / \mathcal{C}_\mu(\delta))$:** They sit in $(\theta_{\delta+1}, \theta_{\delta+2})$ with odd left endpoint $\delta + 1$, avoiding Goldberg `2201.11557` Corollary 9.2.
+  5. **Beating $\mathrm{Fix}(j_B) \cap \delta$ with definable $S(X) \subseteq S^\delta_\omega$:** Collapses to a 2-coloring because $\mathcal{C}_\omega(\delta)$ is an ultrafilter.
+  6. **Adapting the Kunen–Henle proof of $\omega_2 \not\to (\omega_2)^{\omega_2}_2$:** That proof relies on the singularity of $\omega_3$, whereas $\delta_2 = \operatorname{ot}({}^\delta\delta / \mathcal{C}_\omega(\delta))$ is regular and measurable.
+  7. **Goldberg `2106.05916` Theorem 4.7 Ketonen antichain bound:** Misses $\{\mathcal{C}_\mu(\delta) \mid \mu < \delta \text{ regular}\}$ because Lemma 4.9 makes them a Ketonen chain ($\mu_1 < \mu_2 \implies \mathcal{C}_{\mu_1}(\delta) <_k \mathcal{C}_{\mu_2}(\delta)$).
+  8. **Pulling $\delta \to (\delta)^\delta_2$ down to $\mu \to (\mu)^\mu_2$ via $A_\mu$:** Pulling back colorings needs $e_A^{-1}$, which $j_T$ moves, so this route yields only $\delta \to (\mu)^\mu_2$.
+  9. **Ordinal-valued monotonicity ($\forall \rho : [\delta]^\delta \to \mathrm{Ord}$, $\exists A$ with $\rho(D) \ge \rho(C)$ for $D \subseteq C \subseteq A$):** Already follows in four lines from $\delta \to (\delta)^\delta_2$ alone.
+  10. **Vitali parity inside $L[A]$ or $\mathrm{HOD}[A]$ via $B = A \setminus \{a_0\}$:** Fails because $<_{L[X]}$ depends on $X$ rather than $[X]_{\mathrm{fin}}$, and $L([A]_{\mathrm{fin}})$ lacks a canonical selector.
+  11. **Mycielski's undetermined game on $\omega_1$ and Laver self-application:** Mycielski's game fails Gale–Stewart even on its length-$\omega_1$ auxiliary tree, and Laver's left-distributive identity $j_B(j_C)(B) = j_B(C)$ stays locally consistent down $[A]^\delta$.
+  12. **Localized $(\omega\text{-HB})$ at $\lambda = \sup(A_\omega)$ in $L(V_{\lambda+1})$:** Survives Goldberg `2201.11557` Theorem 5.1 and Corollary 5.3, Schlutzenberg's $N_\omega$ direct limit, and even $\mathrm{WO}(\mathbb{R})$. Every ordinal invariant on $[A_\omega]^\omega$ has image order type below $\Theta(\mathbb{R})$, and Laver–Dimonte's failure of $\Sigma^1_1$-elementarity rules out only specific pointwise limits $k_\infty = \lim_r (j_{i_r} \circ \dots)$ rather than arbitrary $j_T \in \mathcal{E}(V_\theta)$.
+  13. **Vopěnka forcing $\mathbb{B}_\delta \in \mathrm{HOD}$ and $\mathrm{HOD}$-measurability:** $\mathbb{B}_\delta$ ($\Theta_{\mathrm{OD}}$-cc) and $\mathrm{HOD}$-measurability of $\omega_1^V$ and $\delta$ ($o^{\mathrm{HOD}}(\delta) \ge \delta$) stay consistent with $\mathrm{HOD} \models \mathrm{ZFC}$ and with external embeddings $j_B : \mathrm{HOD}[A] \prec \mathrm{HOD}[B]$, because $j_B$ maps $\mathrm{HOD}[A]$ to a different extension $\mathrm{HOD}[B]$ whenever $B \notin \mathrm{HOD}[A]$.
+- **Fix / Rule:** Any genuine refutation of homogeneously Berkeley cardinals must escape local indiscernibility of gaps filled with $C_\beta(A)$ critical points and move strictly past consequences of $\delta \to (\delta)^\delta_2$ and bare $L(V_{\lambda+1})$ or $\mathrm{HOD}[A]$ comparisons.
+
 ---
 
 ## 2. Prove2Me Platform Formalization Bugs We Caught
